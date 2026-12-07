@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Dashboard — Dakaste Autoparts Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="../frontend/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- ══ SIDEBAR ══════════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <a href="dashboard.html" class="sidebar-logo" aria-label="Dakaste Autoparts Admin">
+      <img src="../frontend/images/dakaste-logo-white.svg" alt="Dakaste Autoparts" class="sidebar-logo-img" width="150" height="36">
+      <img src="../frontend/images/favicon.svg" alt="Dakaste" class="sidebar-logo-mark" width="32" height="32">
+    </a>
+
+    <div class="sidebar-section">Main</div>
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><span class="nav-icon" data-icon="chart-bar"></span><span>Dashboard</span></a></li>
+    </ul>
+
+    <div class="sidebar-section">Manage</div>
+    <ul class="sidebar-nav">
+      <li><a href="orders.html"><span class="nav-icon" data-icon="package"></span><span>Orders</span><span class="nav-badge" id="sb-pending-count">…</span></a></li>
+      <li><a href="products.html"><span class="nav-icon" data-icon="tools"></span><span>Products</span></a></li>
+      <li><a href="users.html"><span class="nav-icon" data-icon="users"></span><span>Users</span></a></li>
+      <li><a href="promo.html"><span class="nav-icon" data-icon="tag"></span><span>Promo Codes</span></a></li>
+    </ul>
+
+    <div class="sidebar-section">Store</div>
+    <ul class="sidebar-nav">
+      <li><a href="/index.html" target="_blank"><span class="nav-icon" data-icon="globe"></span><span>View Store</span></a></li>
+      <li data-superadmin-only><a href="audit-log.html"><span class="nav-icon" data-icon="shield"></span><span>Audit Log</span></a></li>
+      <li data-superadmin-only><a href="settings.html"><span class="nav-icon" data-icon="settings"></span><span>Settings</span></a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebar-avatar">A</div>
+        <div>
+          <div class="sidebar-user-name" id="sidebar-admin-name">Admin</div>
+          <div class="sidebar-user-role" id="sidebar-admin-role">Admin</div>
+        </div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#" id="logout-btn"><span class="nav-icon" data-icon="log-out"></span><span>Logout</span></a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ══ TOPBAR ════════════════════════════════════════════════ -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div>
+        <div class="page-title">Dashboard</div>
+        <div class="breadcrumb"><span>Admin</span> <span>›</span> <strong>Dashboard</strong></div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="/index.html" target="_blank" class="btn btn-ghost btn-sm"><span data-icon="globe"></span> View Store</a>
+      <div class="topbar-btn" title="Notifications"><span data-icon="bell"></span><span class="notif-dot"></span></div>
+    </div>
+  </header>
+
+  <!-- ══ MAIN ══════════════════════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- Stat cards -->
+    <div class="stats-grid" id="stats-grid">
+      <!-- Revenue -->
+      <div class="stat-card">
+        <div class="stat-info">
+          <div class="stat-label">Total Revenue</div>
+          <div class="stat-value" id="stat-revenue">…</div>
+          <div class="stat-sub">Month: <span id="stat-month-rev">…</span></div>
+        </div>
+        <div class="stat-icon green" data-icon="coins"></div>
+      </div>
+      <!-- Orders -->
+      <div class="stat-card">
+        <div class="stat-info">
+          <div class="stat-label">Total Orders</div>
+          <div class="stat-value" id="stat-orders">…</div>
+          <div class="stat-sub"><span class="down" id="stat-pending">…</span> pending</div>
+        </div>
+        <div class="stat-icon orange" data-icon="package"></div>
+      </div>
+      <!-- Users -->
+      <div class="stat-card">
+        <div class="stat-info">
+          <div class="stat-label">Customers</div>
+          <div class="stat-value" id="stat-users">…</div>
+          <div class="stat-sub"><span id="stat-b2b">…</span> B2B trade accounts</div>
+        </div>
+        <div class="stat-icon blue" data-icon="users"></div>
+      </div>
+      <!-- Products -->
+      <div class="stat-card">
+        <div class="stat-info">
+          <div class="stat-label">Active Products</div>
+          <div class="stat-value" id="stat-products">…</div>
+          <div class="stat-sub"><span class="down" id="stat-low-stock">…</span> low stock</div>
+        </div>
+        <div class="stat-icon red" data-icon="tools"></div>
+      </div>
+      <!-- Today orders -->
+      <div class="stat-card">
+        <div class="stat-info">
+          <div class="stat-label">Today's Orders</div>
+          <div class="stat-value" id="stat-today-orders">…</div>
+          <div class="stat-sub">Revenue: <span id="stat-today-rev">…</span></div>
+        </div>
+        <div class="stat-icon purple" data-icon="calendar"></div>
+      </div>
+      <!-- Out of stock -->
+      <div class="stat-card">
+        <div class="stat-info">
+          <div class="stat-label">Out of Stock</div>
+          <div class="stat-value" id="stat-out-stock">…</div>
+          <div class="stat-sub">Need restocking urgently</div>
+        </div>
+        <div class="stat-icon orange" data-icon="alert"></div>
+      </div>
+    </div>
+
+    <!-- Revenue chart + top products row -->
+    <div style="display:grid; grid-template-columns:1fr 320px; gap:1.5rem; margin-bottom:1.5rem;">
+
+      <!-- Sales chart -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title"><span data-icon="chart-line"></span> Revenue (Last 30 Days)</span>
+          <span style="font-size:.78rem; color:var(--text-muted);">KES daily revenue</span>
+        </div>
+        <div class="panel-body">
+          <div class="chart-bar-wrap" id="sales-chart"></div>
+          <div style="display:flex; justify-content:space-between; font-size:.7rem; color:var(--text-muted); margin-top:.4rem;">
+            <span id="chart-start"></span><span id="chart-end"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top products -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title"><span data-icon="award"></span> Top Products</span>
+        </div>
+        <div class="panel-body no-pad">
+          <div id="top-products-list" style="padding:0 1rem;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent orders + low stock row -->
+    <div style="display:grid; grid-template-columns:1fr 340px; gap:1.5rem;">
+
+      <!-- Recent orders -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title"><span data-icon="clock"></span> Recent Orders</span>
+          <a href="orders.html" class="btn btn-ghost btn-sm">View All <span data-icon="arrow-right"></span></a>
+        </div>
+        <div class="panel-body no-pad">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ref</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="recent-orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Low stock -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title"><span data-icon="alert"></span> Low Stock Alert</span>
+          <a href="products.html" class="btn btn-ghost btn-sm">Manage <span data-icon="arrow-right"></span></a>
+        </div>
+        <div class="panel-body no-pad" id="low-stock-list" style="padding:0 1rem;"></div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div id="toast"></div>
+<script src="../frontend/js/icons.js"></script>
+<script src="js/admin.js"></script>
+<script>
+'use strict';
+(async () => {
+  await adminGuard();
+  loadStats();
+  loadChart();
+  loadRecentOrders();
+  loadLowStock();
+  loadTopProducts();
+})();
+
+async function loadStats() {
+  const d = await apiFetch('admin_dashboard.php?action=stats');
+  if (!d?.success) return;
+  const { users, products, orders, revenue } = d.stats;
+  document.getElementById('stat-revenue').textContent      = fmtKES(revenue.total);
+  document.getElementById('stat-month-rev').textContent    = fmtKES(revenue.month);
+  document.getElementById('stat-orders').textContent       = orders.total;
+  document.getElementById('stat-pending').textContent      = orders.pending;
+  document.getElementById('stat-users').textContent        = users.total;
+  document.getElementById('stat-b2b').textContent          = users.b2b;
+  document.getElementById('stat-products').textContent     = products.total;
+  document.getElementById('stat-low-stock').textContent    = products.low_stock;
+  document.getElementById('stat-today-orders').textContent = orders.today;
+  document.getElementById('stat-today-rev').textContent    = fmtKES(revenue.today);
+  document.getElementById('stat-out-stock').textContent    = products.out_of_stock;
+  // update sidebar badge
+  const sb = document.getElementById('sb-pending-count');
+  if (sb) { sb.textContent = orders.pending; sb.style.display = orders.pending > 0 ? '' : 'none'; }
+}
+
+async function loadChart() {
+  const d = await apiFetch('admin_dashboard.php?action=sales_chart&days=30');
+  if (!d?.success || !d.chart.length) return;
+  const max = Math.max(...d.chart.map(r => parseFloat(r.revenue)), 1);
+  const wrap = document.getElementById('sales-chart');
+  wrap.innerHTML = d.chart.map(r => {
+    const pct = (parseFloat(r.revenue) / max * 100).toFixed(1);
+    return `<div class="chart-bar" style="height:${pct}%"
+      title="${r.date}: ${fmtKES(r.revenue)} (${r.orders} orders)"></div>`;
+  }).join('');
+  if (d.chart.length) {
+    document.getElementById('chart-start').textContent = d.chart[0].date;
+    document.getElementById('chart-end').textContent   = d.chart[d.chart.length-1].date;
+  }
+}
+
+async function loadRecentOrders() {
+  const d = await apiFetch('admin_dashboard.php?action=recent_orders&limit=8');
+  if (!d?.success) return;
+  const tbody = document.getElementById('recent-orders-tbody');
+  if (!d.orders.length) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-muted);">No orders yet</td></tr>'; return; }
+  tbody.innerHTML = d.orders.map(o => `
+    <tr>
+      <td><a href="orders.html" style="color:var(--brand); font-weight:600; font-size:.8rem;">${escHtml(o.order_ref)}</a></td>
+      <td><div class="td-name" style="font-size:.82rem;">${escHtml(o.customer_name)}</div>
+          <div class="td-muted">${escHtml(o.customer_phone)}</div></td>
+      <td style="font-weight:700;">${fmtKES(o.total)}</td>
+      <td>${orderStatusBadge(o.status)}</td>
+      <td class="td-muted">${fmtDate(o.created_at)}</td>
+    </tr>`).join('');
+}
+
+async function loadLowStock() {
+  const d = await apiFetch('admin_dashboard.php?action=low_stock&threshold=20');
+  if (!d?.success) return;
+  const el = document.getElementById('low-stock-list');
+  if (!d.products.length) { el.innerHTML = `<div style="padding:1.5rem;text-align:center;color:var(--text-muted);font-size:.84rem;">${siteIcon('check-circle')} All products have adequate stock</div>`; return; }
+  el.innerHTML = d.products.map(p => `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:.75rem 0;border-bottom:1px solid var(--border);font-size:.82rem;">
+      <div>
+        <div style="font-weight:600;">${escHtml(p.name.substring(0,35))}…</div>
+        <div class="td-muted">${escHtml(p.sku)} · ${escHtml(p.category)}</div>
+      </div>
+      ${stockBadge(parseInt(p.stock_qty))}
+    </div>`).join('');
+}
+
+async function loadTopProducts() {
+  const d = await apiFetch('admin_dashboard.php?action=top_products&limit=5');
+  if (!d?.success) return;
+  const el = document.getElementById('top-products-list');
+  el.innerHTML = d.products.map((p, i) => `
+    <div style="display:flex;align-items:center;gap:.7rem;padding:.7rem 0;border-bottom:1px solid var(--border);font-size:.82rem;">
+      <span style="font-size:.9rem;font-weight:800;color:var(--text-muted);width:1.2rem;text-align:center;">${i+1}</span>
+      <div style="flex:1;">
+        <div style="font-weight:600;">${escHtml(p.name.substring(0,30))}…</div>
+        <div class="td-muted">${escHtml(p.category)}</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-weight:700;">${p.units_sold} sold</div>
+        <div class="td-muted">${p.stock_qty} left</div>
+      </div>
+    </div>`).join('');
+}
+</script>
+</body>
+</html>

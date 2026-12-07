@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart & Checkout — Dakaste Autoparts</title>
+  <link rel="stylesheet" href="frontend/css/style.css">
+  <link rel="icon" href="frontend/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <!-- ═══ TOPBAR ═══════════════════════════════════════════════ -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><span data-icon="package"></span> Free delivery on orders over <strong>KES 10,000</strong></span>
+      <span><span data-icon="phone"></span> <a href="tel:+254748609729">+254 748609729</a> &nbsp;|&nbsp; <span data-icon="mail"></span> <a href="mailto:mutukustephen@proton.me">mutukustephen@proton.me</a></span>
+      <span><span data-icon="info"></span> Payment is confirmed manually by the store</span>
+    </div>
+  </div>
+  <!-- ═══ NAVBAR ════════════════════════════════════════════════ -->
+  <nav class="navbar" role="navigation">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo" aria-label="Dakaste Autoparts — Home">
+        <img src="frontend/images/dakaste-logo.svg" alt="Dakaste Autoparts" class="logo-img" width="183" height="44">
+      </a>
+      <div class="nav-search">
+        <form action="catalog.html" method="get" role="search">
+          <input type="text" name="search" placeholder="Search parts…" aria-label="Search">
+          <button type="submit" aria-label="Search" data-icon="search"></button>
+        </form>
+      </div>
+      <div class="nav-actions">
+        <a href="frontend/orders.html" class="nav-action-btn"><span class="icon" data-icon="package"></span><span>My Orders</span></a>
+        <a href="frontend/login.html" class="nav-action-btn" id="account-nav-btn">
+          <span class="icon" data-icon="user"></span><span>Account</span>
+        </a>
+        <a href="frontend/wishlist.html" class="nav-action-btn" id="wishlist-nav-btn">
+          <span class="icon" data-icon="heart"></span><span>Wishlist</span>
+          <span class="cart-badge" id="wishlist-count" style="display:none;">0</span>
+        </a>
+        <a href="cart.html" class="nav-action-btn" style="color:var(--primary)">
+          <span class="icon" data-icon="cart"></span><span>Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+      </div>
+      <button class="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-links-row" id="nav-links-row">
+      <div class="container">
+        <span class="nav-category-label">Shop By</span>
+        <a href="catalog.html">All Parts</a>
+        <a href="catalog.html?category=Lubricants">Lubricants</a>
+        <a href="catalog.html?category=Brakes">Brakes</a>
+        <a href="catalog.html?category=Engine+Parts">Engine Parts</a>
+        <a href="catalog.html?category=Electrical">Electrical</a>
+        <a href="catalog.html?category=Suspension">Suspension</a>
+        <a href="catalog.html?category=Motorbike+Parts">Motorbike Parts</a>
+        <a href="catalog.html?category=Bicycle+Parts">Bicycle Parts</a>
+        <a href="catalog.html?category=Tractor+Parts">Tractor Parts</a>
+        <a href="catalog.html?category=Home+Appliance+Parts">Home Appliances</a>
+      </div>
+    </div>
+  </nav>
+  <!-- ═══ PAGE HEADER ══════════════════════════════════════════ -->
+  <div class="page-header">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a><span class="sep">›</span>
+        <a href="catalog.html">Catalog</a><span class="sep">›</span>
+        <span>Cart &amp; Checkout</span>
+      </nav>
+      <h1><span data-icon="cart"></span> Cart &amp; Checkout</h1>
+      <p>Review your items and complete your order</p>
+    </div>
+  </div>
+  <!-- ═══ CHECKOUT STEPS ════════════════════════════════════════ -->
+  <div class="container" style="padding-top:1.5rem;">
+    <div class="cart-steps" role="list" aria-label="Checkout steps">
+      <div class="cart-step active" id="step-indicator-1" role="listitem">
+        <span class="step-num">1</span>
+        <span>Your Cart</span>
+      </div>
+      <div class="cart-step" id="step-indicator-2" role="listitem">
+        <span class="step-num">2</span>
+        <span>Delivery Details</span>
+      </div>
+      <div class="cart-step" id="step-indicator-3" role="listitem">
+        <span class="step-num">3</span>
+        <span>Payment</span>
+      </div>
+      <div class="cart-step" id="step-indicator-4" role="listitem">
+        <span class="step-num">4</span>
+        <span>Confirm</span>
+      </div>
+    </div>
+  </div>
+  <!-- ═══ MAIN CONTENT ══════════════════════════════════════════ -->
+  <main>
+    <div class="container cart-page-layout">
+      <!-- ── Left column: steps ──────────────────────────────── -->
+      <div>
+        <!-- ════ STEP 1: Cart Items ════ -->
+        <div id="step-1">
+          <!-- Empty state -->
+          <div id="cart-empty" class="cart-panel" hidden>
+            <div class="cart-panel-body">
+              <div class="cart-empty-state">
+                <div class="empty-icon" data-icon="cart"></div>
+                <h2>Your cart is empty</h2>
+                <p>Browse our catalog and add parts to get started.</p>
+                <a href="catalog.html" class="btn btn-primary btn-lg">Browse Parts Catalog</a>
+              </div>
+            </div>
+          </div>
+          <!-- Cart items panel -->
+          <div id="cart-filled" hidden>
+            <div class="cart-panel">
+              <div class="cart-panel-header">
+                <h2><span data-icon="cart"></span> Cart Items</h2>
+                <button id="clear-cart" class="btn btn-danger btn-sm"><span data-icon="trash"></span> Clear Cart</button>
+              </div>
+              <div class="cart-panel-body">
+                <div id="cart-items-list"><!-- rows by JS --></div>
+                <p id="cart-estimate-warning" class="alert alert-warning" role="status" hidden>
+                  This cart contains a listing with estimated price or placeholder stock. Contact the store to confirm it before checkout.
+                </p>
+                <div class="cart-actions-row">
+                  <a href="catalog.html" class="btn btn-ghost btn-sm"><span data-icon="arrow-left"></span> Continue Shopping</a>
+                  <button id="to-step-2" class="btn btn-primary">Continue to Delivery <span data-icon="arrow-right"></span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- ════ STEP 2: Delivery Details ════ -->
+        <div id="step-2" hidden>
+          <div class="cart-panel">
+            <div class="cart-panel-header">
+              <h2><span data-icon="map-pin"></span> Delivery Details</h2>
+              <button id="back-to-1" class="btn btn-ghost btn-sm"><span data-icon="arrow-left"></span> Back</button>
+            </div>
+            <div class="cart-panel-body">
+              <!-- Contact info -->
+              <p style="font-size:.88rem; font-weight:700; color:var(--grey-700); margin-bottom:1rem;">Contact Information</p>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">First Name <span class="required">*</span></label>
+                  <input type="text" id="del-first-name" class="form-control" placeholder="John" autocomplete="given-name">
+                  <span class="field-error" id="err-first-name"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Last Name <span class="required">*</span></label>
+                  <input type="text" id="del-last-name" class="form-control" placeholder="Kamau" autocomplete="family-name">
+                  <span class="field-error" id="err-last-name"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Phone Number (WhatsApp / Calls) <span class="required">*</span></label>
+                  <input type="tel" id="del-phone" class="form-control" placeholder="0712 345 678" autocomplete="tel">
+                  <span class="field-error" id="err-phone"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address <span style="font-size:.78rem;font-weight:400;color:var(--grey-500);">(optional — SMS/WhatsApp updates available)</span></label>
+                  <input type="email" id="del-email" class="form-control" placeholder="john@example.com" autocomplete="email">
+                  <span class="field-error" id="err-email"></span>
+                </div>
+              </div>
+
+              <hr style="border:none;border-top:1px solid var(--border);margin:1.5rem 0;">
+
+              <!-- Delivery town — placed before method so pricing updates reactively -->
+              <div id="delivery-town-group" style="margin-bottom:1.2rem;">
+                <label class="form-label" style="font-size:.88rem;font-weight:700;color:var(--grey-700);display:block;margin-bottom:.4rem;">
+                  Delivery Town <span class="required">*</span>
+                </label>
+                <p style="font-size:.8rem;color:var(--grey-500);margin-bottom:.6rem;">Select your town first — delivery options and rates update automatically.</p>
+
+                <div style="display:flex;gap:.6rem;margin-bottom:.8rem;flex-wrap:wrap;">
+                  <div style="position:relative;flex:1;min-width:200px;">
+                    <input type="text" id="town-search" class="form-control"
+                      placeholder="Type a town name e.g. Nakuru, Kisumu, Mombasa…"
+                      autocomplete="off"
+                      style="padding-right:2.5rem;">
+                    <span data-icon="search" style="position:absolute;right:.8rem;top:50%;transform:translateY(-50%);color:var(--grey-400);pointer-events:none;"></span>
+                    <div id="town-search-results" role="listbox" aria-label="Delivery towns" style="display:none;position:absolute;top:100%;left:0;right:0;background:white;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-md);z-index:9999;max-height:220px;overflow-y:auto;"></div>
+                  </div>
+                  <button type="button" id="use-location-btn" class="btn btn-secondary" style="white-space:nowrap;"><span data-icon="map-pin"></span> Use My Location</button>
+                </div>
+                <p style="font-size:.75rem;color:var(--grey-500);margin:-.3rem 0 .8rem;">
+                  Your coordinates stay in this browser and select the nearest supported town. Enter your street address below or choose a town landmark suggestion.
+                </p>
+
+                <div id="selected-town-display" style="display:none;background:var(--success-bg);border:1px solid var(--success);border-radius:var(--radius);padding:.7rem 1rem;margin-bottom:.8rem;font-size:.88rem;color:#155724;">
+                  <span data-icon="map-pin"></span>
+                  <strong id="selected-town-name"></strong>
+                  <span id="selected-town-county" style="color:var(--grey-600);margin-left:.4rem;"></span>
+                  <button type="button" id="change-town-btn" style="float:right;background:none;border:none;cursor:pointer;color:var(--grey-500);font-size:.8rem;">Change</button>
+                </div>
+
+                <div id="landmark-chips" style="display:none;margin-bottom:.8rem;">
+                  <p style="font-size:.78rem;font-weight:600;color:var(--grey-600);margin-bottom:.4rem;">Landmark suggestions — tap one to fill it in:</p>
+                  <div id="landmark-chips-list" role="group" aria-label="Landmark suggestions" style="display:flex;flex-wrap:wrap;gap:.4rem;"></div>
+                </div>
+
+                <p id="delivery-map" class="delivery-town-help" role="status">Choose your town from the search results above or tap "Use My Location".</p>
+
+                <input type="hidden" id="del-city">
+                <input type="hidden" id="del-county">
+                <input type="hidden" id="del-lat">
+                <input type="hidden" id="del-lng">
+                <span class="field-error" id="err-city"></span>
+              </div>
+
+              <!-- Delivery method — reacts to town selection -->
+              <p style="font-size:.88rem; font-weight:700; color:var(--grey-700); margin-bottom:.8rem;">Select Delivery Method</p>
+              <div class="delivery-options delivery-options-3">
+                <label class="delivery-option selected" id="opt-delivery">
+                  <input type="radio" name="delivery_type" value="delivery" checked>
+                  <div class="do-icon" data-icon="truck"></div>
+                  <div class="do-name">Doorstep Delivery</div>
+                  <div class="do-desc" id="opt-delivery-desc">Nairobi &amp; select towns</div>
+                  <div class="do-price" id="delivery-price-label">KES 500</div>
+                </label>
+                <label class="delivery-option" id="opt-courier">
+                  <input type="radio" name="delivery_type" value="courier">
+                  <div class="do-icon" data-icon="package"></div>
+                  <div class="do-name">Courier / Parcel Office</div>
+                  <div class="do-desc" id="opt-courier-desc">G4S, Wells Fargo or bus parcel — countrywide</div>
+                  <div class="do-price" id="courier-price-label">KES 350</div>
+                </label>
+                <label class="delivery-option" id="opt-pickup">
+                  <input type="radio" name="delivery_type" value="pickup">
+                  <div class="do-icon" data-icon="store"></div>
+                  <div class="do-name">Store Pickup</div>
+                  <div class="do-desc">Mombasa Rd, Nairobi</div>
+                  <div class="do-price">FREE</div>
+                </label>
+              </div>
+              <p id="delivery-method-note" style="font-size:.8rem;color:var(--grey-500);margin-bottom:1rem;display:none;"></p>
+
+              <!-- Physical address — hidden for store pickup -->
+              <div id="delivery-form-wrap">
+                <hr style="border:none;border-top:1px solid var(--border);margin:1.5rem 0;">
+                <p style="font-size:.88rem; font-weight:700; color:var(--grey-700); margin-bottom:1rem;">Physical Location</p>
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label class="form-label">Estate / Road / Building Name <span class="required">*</span></label>
+                    <input type="text" id="del-address" class="form-control"
+                      placeholder="e.g. Makutano, KEMU Road, Sunrise Apartments, House B4 (No P.O. Boxes)"
+                      autocomplete="street-address">
+                    <span class="field-error" id="err-address"></span>
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label">Nearest Landmark <span class="required">*</span></label>
+                    <input type="text" id="del-landmark" class="form-control"
+                      placeholder="e.g. Near Magunas Supermarket, Makutano">
+                    <span class="field-error" id="err-landmark"></span>
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label">Delivery Notes <span style="font-size:.78rem;font-weight:400;color:var(--grey-500);">(optional)</span></label>
+                    <textarea id="del-notes" class="form-control" rows="2"
+                      placeholder="Gate code, floor number, preferred delivery time…"
+                      style="resize:vertical;"></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pickup notice (shown when pickup selected) -->
+              <div id="pickup-notice" hidden style="background:var(--grey-100); border-radius:var(--radius); padding:1.2rem; margin-top:1rem;">
+                <strong style="color:var(--secondary);"><span data-icon="store"></span> Store Pickup Details</strong>
+                <p style="margin-top:.5rem; font-size:.88rem; color:var(--grey-600);">
+                  <span data-icon="map-pin"></span> Mombasa Road, Industrial Area, Nairobi<br>
+                  <span data-icon="clock"></span> Mon–Sat 7am–7pm · Sun 9am–2pm<br>
+                  <span data-icon="phone"></span> <a href="tel:+254748609729">+254 748609729</a><br>
+                  <span data-icon="mail"></span> <a href="mailto:mutukustephen@proton.me">mutukustephen@proton.me</a><br><br>
+                  Your order will be ready within <strong>2–4 hours</strong> of payment confirmation.
+                  We will call/SMS you when it's ready.
+                </p>
+                <div class="form-grid" style="margin-top:1rem;">
+                  <div class="form-group">
+                    <label class="form-label">Your Name <span class="required">*</span></label>
+                    <input type="text" id="pickup-name" class="form-control" placeholder="Full name">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Phone <span class="required">*</span></label>
+                    <input type="tel" id="pickup-phone" class="form-control" placeholder="0712 345 678">
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label">Email <span style="font-size:.78rem;font-weight:400;color:var(--grey-500);">(optional)</span></label>
+                    <input type="email" id="pickup-email" class="form-control" placeholder="john@example.com">
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-top:1.5rem; gap:1rem; flex-wrap:wrap;">
+                <button id="back-to-1b" class="btn btn-ghost"><span data-icon="arrow-left"></span> Back to Cart</button>
+                <button id="to-step-3" class="btn btn-primary btn-lg">Continue to Payment <span data-icon="arrow-right"></span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- ════ STEP 3: Payment ════ -->
+        <div id="step-3" hidden>
+          <div class="cart-panel">
+            <div class="cart-panel-header">
+              <h2><span data-icon="credit-card"></span> Payment Method</h2>
+              <button id="back-to-2" class="btn btn-ghost btn-sm"><span data-icon="arrow-left"></span> Back</button>
+            </div>
+            <div class="cart-panel-body">
+              <p style="font-size:.88rem; font-weight:700; color:var(--grey-700); margin-bottom:.8rem;">Select Payment Method</p>
+              <div class="payment-methods" role="group" aria-label="Payment methods">
+                <label class="payment-method-card selected" id="pm-mpesa">
+                  <input type="radio" name="payment_method" value="mpesa" checked>
+                  <div class="pm-icon" data-icon="smartphone"></div>
+                  <div class="pm-name">M-Pesa</div>
+                  <div class="pm-detail">Manual verification</div>
+                </label>
+                <label class="payment-method-card" id="pm-cod">
+                  <input type="radio" name="payment_method" value="cash_on_delivery">
+                  <div class="pm-icon" data-icon="banknote"></div>
+                  <div class="pm-name">Pay on Delivery</div>
+                  <div class="pm-detail">Cash to the courier</div>
+                </label>
+                <label class="payment-method-card" id="pm-bank">
+                  <input type="radio" name="payment_method" value="bank">
+                  <div class="pm-icon" data-icon="bank"></div>
+                  <div class="pm-name">Bank Transfer</div>
+                  <div class="pm-detail">Trade accounts</div>
+                </label>
+              </div>
+              <!-- M-Pesa fields -->
+              <div id="mpesa-fields" style="background:var(--grey-100); border-radius:var(--radius-md); padding:1.4rem; margin-top:.5rem;">
+                <div style="display:flex; align-items:center; gap:.8rem; margin-bottom:1rem;">
+                  <div style="font-size:2rem;" data-icon="smartphone"></div>
+                  <div>
+                    <strong style="color:var(--secondary);">M-Pesa</strong>
+                    <p style="font-size:.82rem; color:var(--grey-600); margin-top:.2rem;">Payment is verified by the seller. Contact the store for its current Till or Paybill details.</p>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">M-Pesa Phone Number <span class="required">*</span></label>
+                  <input type="tel" id="mpesa-phone" class="form-control" placeholder="0712 345 678" style="max-width:280px;">
+                  <span class="field-error" id="err-mpesa-phone"></span>
+                </div>
+                <div class="form-group" style="margin-top:.8rem;">
+                  <label class="form-label">M-Pesa transaction code (if already paid)</label>
+                  <input type="text" id="mpesa-reference" class="form-control" maxlength="100" placeholder="Optional; seller verifies payment">
+                </div>
+                <p style="font-size:.78rem; color:var(--grey-500); margin-top:.5rem;">Never enter your M-Pesa PIN on this website.</p>
+              </div>
+              <!-- Cash on delivery -->
+              <div id="cod-fields" hidden style="background:var(--grey-100); border-radius:var(--radius-md); padding:1.4rem; margin-top:.5rem;">
+                <div style="display:flex; align-items:center; gap:.8rem; margin-bottom:1rem;">
+                  <div style="font-size:2rem;" data-icon="banknote"></div>
+                  <div>
+                    <strong style="color:var(--secondary);">Pay when your order arrives</strong>
+                    <p style="font-size:.82rem; color:var(--grey-600); margin-top:.2rem;">Pay the delivery person in cash when the parts arrive.</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Bank transfer -->
+              <div id="bank-fields" hidden style="background:var(--grey-100); border-radius:var(--radius-md); padding:1.4rem; margin-top:.5rem;">
+                <div style="display:flex; align-items:center; gap:.8rem; margin-bottom:1rem;">
+                  <div style="font-size:2rem;" data-icon="bank"></div>
+                  <div>
+                    <strong style="color:var(--secondary);">Bank Transfer</strong>
+                    <p style="font-size:.82rem; color:var(--grey-600); margin-top:.2rem;">Contact the store for verified bank details. Transfers are confirmed manually.</p>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-top:1rem;">
+                  <label class="form-label">Bank transfer reference (if already paid)</label>
+                  <input type="text" id="bank-reference" class="form-control" maxlength="100" placeholder="Optional; seller verifies payment">
+                </div>
+                <p style="font-size:.78rem; color:var(--grey-500); margin-top:.8rem;">Do not transfer until you have confirmed the account details with the store.</p>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-top:1.5rem; gap:1rem; flex-wrap:wrap;">
+                <button id="back-to-2b" class="btn btn-ghost"><span data-icon="arrow-left"></span> Back</button>
+                <button id="to-step-4" class="btn btn-primary btn-lg">Review Order <span data-icon="arrow-right"></span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- ════ STEP 4: Review & Confirm ════ -->
+        <div id="step-4" hidden>
+          <div class="cart-panel">
+            <div class="cart-panel-header">
+              <h2><span data-icon="check-circle"></span> Review Your Order</h2>
+              <button id="back-to-3" class="btn btn-ghost btn-sm"><span data-icon="arrow-left"></span> Back</button>
+            </div>
+            <div class="cart-panel-body">
+              <!-- Review summary blocks -->
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem;" id="review-blocks">
+                <div style="background:var(--grey-100); border-radius:var(--radius); padding:1rem;">
+                  <p style="font-size:.75rem; font-weight:700; text-transform:uppercase; color:var(--grey-500); letter-spacing:.5px; margin-bottom:.6rem;"><span data-icon="map-pin"></span> Delivery To</p>
+                  <div id="review-delivery" style="font-size:.88rem; color:var(--grey-700); line-height:1.7;"></div>
+                </div>
+                <div style="background:var(--grey-100); border-radius:var(--radius); padding:1rem;">
+                  <p style="font-size:.75rem; font-weight:700; text-transform:uppercase; color:var(--grey-500); letter-spacing:.5px; margin-bottom:.6rem;"><span data-icon="credit-card"></span> Payment Method</p>
+                  <div id="review-payment" style="font-size:.88rem; color:var(--grey-700); line-height:1.7;"></div>
+                </div>
+              </div>
+              <!-- Items -->
+              <p style="font-size:.8rem; font-weight:700; text-transform:uppercase; color:var(--grey-500); letter-spacing:.5px; margin-bottom:.8rem;"><span data-icon="cart"></span> Items Ordered</p>
+              <div id="review-items"></div>
+              <!-- Terms -->
+              <div style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:var(--radius); padding:1rem; margin:1.5rem 0; font-size:.84rem; color:#92400E;">
+                <span data-icon="alert"></span> Pending unpaid orders can be cancelled from your account. For returns or refunds after dispatch, contact the store.
+              </div>
+              <!-- Promo code -->
+              <div style="background:var(--grey-100);border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:1.2rem;">
+                <p style="font-size:.82rem;font-weight:700;color:var(--grey-600);margin-bottom:.7rem;text-transform:uppercase;letter-spacing:.5px;">
+                  <span data-icon="tag"></span> Promo Code
+                </p>
+                <div style="display:flex;gap:.6rem;align-items:flex-start;flex-wrap:wrap;">
+                  <input type="text" id="promo-code-input" class="form-control"
+                    placeholder="Enter promo code (optional)"
+                    style="flex:1;min-width:160px;text-transform:uppercase;font-size:.9rem;">
+                  <button class="btn btn-secondary btn-sm" onclick="applyPromo()" id="promo-apply-btn" style="white-space:nowrap;">
+                    Apply
+                  </button>
+                </div>
+                <div id="promo-result" style="margin-top:.5rem;font-size:.85rem;"></div>
+              </div>
+              <label style="display:flex; align-items:flex-start; gap:.7rem; font-size:.88rem; color:var(--grey-700); cursor:pointer; margin-bottom:1.5rem;">
+                <input type="checkbox" id="terms-agree" style="margin-top:.2rem; accent-color:var(--primary); width:16px; height:16px; flex-shrink:0;">
+                I agree to the terms and conditions and confirm my order details are correct.
+              </label>
+              <button id="place-order-btn" class="btn btn-gold btn-xl btn-block" style="font-size:1.1rem;">
+                <span data-icon="cart"></span> Place Order
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ── Right column: order summary ───────────────────── -->
+      <aside class="order-summary" id="order-summary-sidebar" aria-label="Order summary">
+        <div class="order-summary-header"><span data-icon="clipboard"></span> Order Summary</div>
+        <div class="order-summary-body">
+          <!-- Mini item list -->
+          <div class="summary-items" id="summary-items-list"></div>
+          <hr class="divider">
+          <!-- Totals -->
+          <dl>
+            <div class="summary-row">
+              <dt>Subtotal (<span id="sum-qty">0</span> items)</dt>
+              <dd id="sum-subtotal">KES 0.00</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Delivery</dt>
+              <dd id="sum-delivery">KES 500.00</dd>
+            </div>
+            <div class="summary-row" id="sum-discount-row" style="display:none; color:var(--success);">
+              <dt><span data-icon="tag"></span> Discount</dt>
+              <dd id="sum-discount" style="color:var(--success); font-weight:700;">-KES 0.00</dd>
+            </div>
+            <div class="summary-row total">
+              <dt>Total</dt>
+              <dd id="sum-total">KES 500.00</dd>
+            </div>
+          </dl>
+          <div id="free-delivery-msg" hidden style="background:var(--success-bg); color:#155724; border-radius:var(--radius); padding:.6rem .9rem; font-size:.8rem; margin-top:.8rem;">
+            <span data-icon="party"></span> You qualify for <strong>free delivery!</strong>
+          </div>
+          <!-- VAT note -->
+          <p style="font-size:.75rem; color:var(--grey-500); text-align:center; margin-top:1rem;">Final price and applicable taxes are confirmed by the store.</p>
+          <div class="secure-badges">
+            <span><span data-icon="lock"></span> Order details protected</span>
+            <span><span data-icon="smartphone"></span> M-Pesa</span>
+            <span><span data-icon="banknote"></span> Cash on delivery</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <!-- ═══ FOOTER ════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding:1.5rem 0;">
+        <p>© 2026 Dakaste Autoparts Ltd. | Call: +254 748609729 | WhatsApp: +254 748609729 | Email: <a href="mailto:mutukustephen@proton.me">mutukustephen@proton.me</a> | <a href="image-credits.html">Product image credits</a></p>
+        <div class="footer-payments">
+          <span class="payment-chip"><span data-icon="smartphone"></span> M-Pesa</span>
+          <span class="payment-chip"><span data-icon="banknote"></span> Cash on delivery</span>
+          <span class="payment-chip"><span data-icon="bank"></span> Bank</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" role="alert" aria-live="polite"></div>
+  <script src="frontend/js/icons.js"></script>
+  <script src="frontend/js/main.js"></script>
+  <script src="frontend/js/cart-page.js"></script>
+</body>
+</html>

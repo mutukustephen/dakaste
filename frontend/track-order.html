@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Your Order — Dakaste Autoparts</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <!-- ═══ TOPBAR ═══════════════════════════════════════════════ -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><span data-icon="package"></span> Free delivery on orders over <strong>KES 10,000</strong></span>
+      <span><span data-icon="phone"></span> <a href="tel:+254748609729">+254 748609729</a> &nbsp;|&nbsp; <span data-icon="mail"></span> <a href="mailto:mutukustephen@proton.me">mutukustephen@proton.me</a></span>
+      <span><span data-icon="clock"></span> Mon–Sat 7am–7pm</span>
+    </div>
+  </div>
+  <!-- ═══ NAVBAR ════════════════════════════════════════════════ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="logo" aria-label="Dakaste Autoparts — Home">
+        <img src="images/dakaste-logo.svg" alt="Dakaste Autoparts" class="logo-img" width="183" height="44">
+      </a>
+      <div class="nav-search">
+        <form id="nav-search-form" role="search" action="../catalog.html">
+          <input type="text" id="nav-search-input" name="search" placeholder="Search parts, SKU, make, model…" aria-label="Search parts">
+          <button type="submit" aria-label="Search" data-icon="search"></button>
+        </form>
+      </div>
+      <div class="nav-actions">
+        <a href="orders.html" class="nav-action-btn"><span class="icon" data-icon="package"></span><span>My Orders</span></a>
+        <a href="login.html" class="nav-action-btn" id="account-nav-btn">
+          <span class="icon" data-icon="user"></span><span>Account</span>
+        </a>
+        <a href="../cart.html" class="nav-action-btn">
+          <span class="icon" data-icon="cart"></span><span>Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+      </div>
+      <button class="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-links-row" id="nav-links-row">
+      <div class="container">
+        <span class="nav-category-label">Shop By</span>
+        <a href="../catalog.html">All Parts</a>
+        <a href="../catalog.html?category=Lubricants">Lubricants</a>
+        <a href="../catalog.html?category=Filters">Filters</a>
+        <a href="../catalog.html?category=Brakes">Brakes</a>
+        <a href="../catalog.html?category=Engine+Parts">Engine Parts</a>
+        <a href="../catalog.html?category=Electrical">Electrical</a>
+        <a href="../catalog.html?category=Suspension">Suspension</a>
+        <a href="../catalog.html?category=Body+Parts">Body Parts</a>
+        <a href="../catalog.html?category=Tyres+%26+Wheels">Tyres &amp; Wheels</a>
+        <a href="../catalog.html?category=Tools">Tools</a>
+        <a href="../catalog.html?category=Cooling">Cooling</a>
+        <a href="../catalog.html?category=Motorbike+Parts">Motorbike Parts</a>
+        <a href="../catalog.html?category=Bicycle+Parts">Bicycle Parts</a>
+        <a href="../catalog.html?category=Tractor+Parts">Tractor Parts</a>
+        <a href="../catalog.html?category=Home+Appliance+Parts">Home Appliances</a>
+      </div>
+    </div>
+  </nav>
+  <!-- ═══ PAGE HEADER ══════════════════════════════════════════ -->
+  <div class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a><span class="sep">›</span>
+        <span>Track Order</span>
+      </nav>
+      <h1><span data-icon="package"></span> Track Your Order</h1>
+      <p>Enter your order reference to check status and delivery progress.</p>
+    </div>
+  </div>
+  <!-- ═══ MAIN CONTENT ══════════════════════════════════════════ -->
+  <main class="container" style="padding:2rem 0 5rem;">
+    <div class="cart-panel" style="max-width:640px;margin:0 auto 1.5rem;">
+      <div class="cart-panel-body">
+        <div style="display:flex;gap:.7rem;align-items:flex-end;">
+          <div style="flex:1;">
+            <label class="form-label" for="track-ref-input">Order Reference</label>
+            <input type="text" id="track-ref-input" class="form-control"
+              placeholder="e.g. SPK-XXXXXXXXXXXXXXXX"
+              style="text-transform:uppercase;letter-spacing:1px;font-weight:600;">
+          </div>
+          <button class="btn btn-primary" id="track-btn" onclick="trackOrder()">
+            <span data-icon="search"></span> Track
+          </button>
+        </div>
+        <div id="track-error" class="alert" role="alert" style="margin-top:.8rem;"></div>
+      </div>
+    </div>
+    <div id="track-result" style="max-width:640px;margin:0 auto;"></div>
+  </main>
+  <!-- ═══ FOOTER ════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo" aria-label="Dakaste Autoparts — Home">
+            <img src="images/dakaste-logo-white.svg" alt="Dakaste Autoparts" class="logo-img" width="175" height="42">
+          </a>
+          <p class="footer-desc">Browse vehicle and machinery parts from the Dakaste Autoparts catalog. Check item details before ordering.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../cart.html">My Cart</a></li>
+            <li><a href="register.html">Create Account</a></li>
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="orders.html">Track Orders</a></li>
+            <li><a href="../image-credits.html">Product image credits</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item"><span class="fci-icon" data-icon="phone"></span><span>Call: <a href="tel:+254748609729">+254 748609729</a><br>WhatsApp: <a href="https://wa.me/254748609729">+254 748609729</a></span></div>
+          <div class="footer-contact-item"><span class="fci-icon" data-icon="mail"></span><span><a href="mailto:mutukustephen@proton.me">mutukustephen@proton.me</a></span></div>
+          <div class="footer-contact-item"><span class="fci-icon" data-icon="map-pin"></span><span>Mombasa Road, Nairobi</span></div>
+        </div>
+        <div class="footer-col">
+          <h4>Payment</h4>
+          <div class="footer-payments" style="justify-content:flex-start; flex-direction:column; gap:.4rem; align-items:flex-start;">
+            <span class="payment-chip"><span data-icon="smartphone"></span> M-Pesa</span>
+            <span class="payment-chip"><span data-icon="banknote"></span> Cash on delivery</span>
+            <span class="payment-chip"><span data-icon="bank"></span> Bank Transfer</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Dakaste Autoparts Ltd.</p>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" role="alert" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+  'use strict';
+  document.getElementById('track-ref-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') trackOrder();
+  });
+
+  async function trackOrder() {
+    const ref = document.getElementById('track-ref-input').value.trim().toUpperCase();
+    const errorEl = document.getElementById('track-error');
+    const resultEl = document.getElementById('track-result');
+    errorEl.className = 'alert';
+    resultEl.innerHTML = '';
+    if (!ref) { errorEl.textContent = 'Please enter an order reference.'; errorEl.className = 'alert alert-error show'; return; }
+    const btn = document.getElementById('track-btn');
+    btn.textContent = 'Tracking…'; btn.disabled = true;
+    try {
+      const res  = await fetch('../backend/php/orders.php?action=track&ref=' + encodeURIComponent(ref));
+      const data = await res.json();
+      if (!data.success) {
+        errorEl.textContent = data.message;
+        errorEl.className   = 'alert alert-error show';
+      } else {
+        renderTrackResult(data.order);
+      }
+    } catch (e) {
+      errorEl.textContent = 'Could not connect to tracking service. Please try again.';
+      errorEl.className   = 'alert alert-error show';
+    } finally {
+      btn.innerHTML = siteIcon('search') + ' Track'; btn.disabled = false;
+    }
+  }
+
+  function renderTrackResult(o) {
+    const statusColors = { pending:'var(--grey-500)', confirmed:'var(--primary)', processing:'var(--warning)', dispatched:'var(--secondary)', delivered:'var(--success)', cancelled:'var(--danger)' };
+    const statusColor = statusColors[o.status] || 'var(--grey-500)';
+    const history = o.history || [];
+    document.getElementById('track-result').innerHTML =
+      '<div class="cart-panel">' +
+        '<div class="cart-panel-header"><h2>' + siteIcon('package') + ' Order ' + escHtml(o.order_ref) + '</h2></div>' +
+        '<div class="cart-panel-body">' +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem;">' +
+            '<div style="background:var(--grey-100);border-radius:var(--radius);padding:.9rem;">' +
+              '<div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--grey-500);margin-bottom:.3rem;">Status</div>' +
+              '<div style="font-weight:700;color:'+statusColor+';text-transform:capitalize;">' + siteIcon('info') + ' ' + escHtml(o.status.replace(/_/g,' ')) + '</div>' +
+            '</div>' +
+            '<div style="background:var(--grey-100);border-radius:var(--radius);padding:.9rem;">' +
+              '<div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--grey-500);margin-bottom:.3rem;">Payment</div>' +
+              '<div style="font-weight:600;text-transform:capitalize;">' + escHtml((o.payment_status||'').replace(/_/g,' ')) + '</div>' +
+            '</div>' +
+            '<div style="background:var(--grey-100);border-radius:var(--radius);padding:.9rem;">' +
+              '<div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--grey-500);margin-bottom:.3rem;">Delivery</div>' +
+              '<div style="font-weight:600;text-transform:capitalize;">' + escHtml(o.delivery_type === 'pickup' ? 'Store Pickup' : 'Home Delivery') + '</div>' +
+            '</div>' +
+            (o.tracking_code ? '<div style="background:var(--grey-100);border-radius:var(--radius);padding:.9rem;">' +
+              '<div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--grey-500);margin-bottom:.3rem;">Tracking Code</div>' +
+              '<div style="font-weight:700;color:var(--secondary);letter-spacing:.5px;">' + escHtml(o.tracking_code) + '</div>' +
+            '</div>' : '') +
+          '</div>' +
+          (history.length ? '<div style="font-size:.78rem;font-weight:700;text-transform:uppercase;color:var(--grey-500);margin-bottom:.8rem;">Order Timeline</div>' +
+            '<div style="border-left:3px solid var(--border);padding-left:1.2rem;margin-left:.4rem;">' +
+              history.map(function(h, i) {
+                return '<div style="position:relative;margin-bottom:1rem;">' +
+                  '<div style="position:absolute;left:-1.6rem;top:.1rem;width:12px;height:12px;border-radius:50%;background:'+(i===history.length-1?'var(--primary)':'var(--border)')+';border:2px solid white;box-shadow:0 0 0 2px '+(i===history.length-1?'var(--primary)':'var(--border)')+';"></div>' +
+                  '<div style="font-weight:700;text-transform:capitalize;color:var(--secondary);">' + escHtml(h.status.replace(/_/g,' ')) + '</div>' +
+                  (h.note ? '<div style="font-size:.85rem;color:var(--grey-600);">' + escHtml(h.note) + '</div>' : '') +
+                  '<div style="font-size:.78rem;color:var(--grey-400);margin-top:.1rem;">' + escHtml(new Date(h.created_at).toLocaleString('en-KE')) + '</div>' +
+                '</div>';
+              }).join('') +
+            '</div>' : '') +
+          '<div style="margin-top:1rem;font-size:.82rem;color:var(--grey-500);">Placed: ' + escHtml(new Date(o.created_at).toLocaleDateString('en-KE')) + '</div>' +
+        '</div>' +
+      '</div>';
+  }
+  </script>
+</body>
+</html>

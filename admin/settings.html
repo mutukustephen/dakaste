@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Store Settings — Dakaste Autoparts Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="../frontend/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- ══ SIDEBAR ══════════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <a href="dashboard.html" class="sidebar-logo" aria-label="Dakaste Autoparts Admin">
+      <img src="../frontend/images/dakaste-logo-white.svg" alt="Dakaste Autoparts" class="sidebar-logo-img" width="150" height="36">
+      <img src="../frontend/images/favicon.svg" alt="Dakaste" class="sidebar-logo-mark" width="32" height="32">
+    </a>
+
+    <div class="sidebar-section">Main</div>
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><span class="nav-icon" data-icon="chart-bar"></span><span>Dashboard</span></a></li>
+    </ul>
+
+    <div class="sidebar-section">Manage</div>
+    <ul class="sidebar-nav">
+      <li><a href="orders.html"><span class="nav-icon" data-icon="package"></span><span>Orders</span></a></li>
+      <li><a href="products.html"><span class="nav-icon" data-icon="tools"></span><span>Products</span></a></li>
+      <li><a href="users.html"><span class="nav-icon" data-icon="users"></span><span>Users</span></a></li>
+      <li><a href="promo.html"><span class="nav-icon" data-icon="tag"></span><span>Promo Codes</span></a></li>
+    </ul>
+
+    <div class="sidebar-section">Store</div>
+    <ul class="sidebar-nav">
+      <li><a href="/index.html" target="_blank"><span class="nav-icon" data-icon="globe"></span><span>View Store</span></a></li>
+      <li data-superadmin-only><a href="audit-log.html"><span class="nav-icon" data-icon="shield"></span><span>Audit Log</span></a></li>
+      <li data-superadmin-only><a href="settings.html"><span class="nav-icon" data-icon="settings"></span><span>Settings</span></a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebar-avatar">A</div>
+        <div>
+          <div class="sidebar-user-name" id="sidebar-admin-name">Admin</div>
+          <div class="sidebar-user-role" id="sidebar-admin-role">Admin</div>
+        </div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#" id="logout-btn"><span class="nav-icon" data-icon="log-out"></span><span>Logout</span></a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ══ TOPBAR ════════════════════════════════════════════════ -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div>
+        <div class="page-title">Store Settings</div>
+        <div class="breadcrumb"><a href="dashboard.html">Dashboard</a> <span>›</span> <strong>Store Settings</strong></div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="/index.html" target="_blank" class="btn btn-ghost btn-sm"><span data-icon="globe"></span> View Store</a>
+    </div>
+  </header>
+
+  <!-- ══ MAIN ══════════════════════════════════════════════════ -->
+  <main class="main-content">
+
+    <div class="panel" style="max-width:680px;">
+      <div class="panel-header">
+        <span class="panel-title"><span data-icon="settings"></span> Store Configuration</span>
+      </div>
+      <div class="panel-body">
+
+        <div id="settings-alert" class="alert"></div>
+
+        <form id="settings-form" onsubmit="saveSettings(event)">
+
+          <!-- Store identity -->
+          <div style="font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--text-muted); margin-bottom:.8rem;">Store Identity</div>
+          <div class="form-row" style="margin-bottom:1.2rem;">
+            <div class="form-group">
+              <label class="form-label">Store Name <span class="req">*</span></label>
+              <input type="text" id="store_name" class="form-control" placeholder="Dakaste Autoparts" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Store Phone <span class="req">*</span></label>
+              <input type="text" id="store_phone" class="form-control" placeholder="+254 700 000 000" required>
+            </div>
+            <div class="form-group" style="grid-column:1/-1;">
+              <label class="form-label">Store Email <span class="req">*</span></label>
+              <input type="email" id="store_email" class="form-control" placeholder="info@dakasteautoparts.co.ke" required>
+            </div>
+          </div>
+
+          <!-- Delivery settings -->
+          <div style="border-top:1px solid var(--border); padding-top:1.2rem; margin-bottom:.8rem;">
+            <div style="font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--text-muted); margin-bottom:.8rem;">Delivery</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Delivery Fee (KES)</label>
+                <input type="number" id="delivery_fee" class="form-control" placeholder="500" min="0" step="1">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Free Delivery Threshold (KES)</label>
+                <input type="number" id="free_delivery_threshold" class="form-control" placeholder="10000" min="0" step="1">
+              </div>
+            </div>
+            <div style="font-size:.78rem; color:var(--text-muted); margin-top:-.4rem;">Orders above the threshold qualify for free delivery.</div>
+          </div>
+
+          <!-- Payment methods -->
+          <div style="border-top:1px solid var(--border); padding-top:1.2rem; margin-bottom:1.6rem;">
+            <div style="font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--text-muted); margin-bottom:.8rem;">Payment Methods</div>
+            <div style="display:flex; flex-direction:column; gap:.6rem;">
+              <label style="display:flex; align-items:center; gap:.6rem; font-size:.88rem; cursor:pointer;">
+                <input type="checkbox" id="pm_mpesa" value="mpesa" style="width:16px; height:16px; cursor:pointer;">
+                <span>M-Pesa</span>
+              </label>
+              <label style="display:flex; align-items:center; gap:.6rem; font-size:.88rem; cursor:pointer;">
+                <input type="checkbox" id="pm_bank_transfer" value="bank_transfer" style="width:16px; height:16px; cursor:pointer;">
+                <span>Bank Transfer</span>
+              </label>
+              <label style="display:flex; align-items:center; gap:.6rem; font-size:.88rem; cursor:pointer;">
+                <input type="checkbox" id="pm_cash_on_delivery" value="cash_on_delivery" style="width:16px; height:16px; cursor:pointer;">
+                <span>Cash on Delivery</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:.8rem; justify-content:flex-end;">
+            <button type="button" class="btn btn-ghost" onclick="loadSettings()"><span data-icon="refresh"></span> Reset</button>
+            <button type="submit" class="btn btn-primary" id="save-btn"><span data-icon="check-circle"></span> Save Settings</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div id="toast"></div>
+<script src="../frontend/js/icons.js"></script>
+<script src="js/admin.js"></script>
+<script>
+'use strict';
+
+(async () => {
+  const data = await adminGuard();
+  if (!data || data.role !== 'superadmin') {
+    window.location.href = 'dashboard.html';
+    return;
+  }
+
+  // Show superadmin-only sidebar items
+  document.querySelectorAll('[data-superadmin-only]').forEach(el => el.style.display = '');
+
+  await loadSettings();
+})();
+
+async function loadSettings() {
+  const d = await apiFetch('admin_settings.php?action=get');
+  if (!d?.success) {
+    showAlert('Failed to load settings.', 'error');
+    return;
+  }
+  const s = d.settings;
+
+  document.getElementById('store_name').value              = s.store_name            || '';
+  document.getElementById('store_phone').value             = s.store_phone           || '';
+  document.getElementById('store_email').value             = s.store_email           || '';
+  document.getElementById('delivery_fee').value            = s.delivery_fee          ?? '';
+  document.getElementById('free_delivery_threshold').value = s.free_delivery_threshold ?? '';
+
+  // Payment methods checkboxes
+  let methods = [];
+  try { methods = JSON.parse(s.payment_methods_enabled || '[]'); } catch {}
+  document.getElementById('pm_mpesa').checked            = methods.includes('mpesa');
+  document.getElementById('pm_bank_transfer').checked    = methods.includes('bank_transfer');
+  document.getElementById('pm_cash_on_delivery').checked = methods.includes('cash_on_delivery');
+}
+
+async function saveSettings(e) {
+  e.preventDefault();
+
+  const saveBtn = document.getElementById('save-btn');
+  saveBtn.disabled = true;
+  saveBtn.innerHTML = '<span class="spinner" style="width:14px;height:14px;border-width:2px;margin:0 .3rem 0 0;display:inline-block;vertical-align:middle;"></span> Saving…';
+
+  const methods = ['mpesa','bank_transfer','cash_on_delivery'].filter(m => {
+    const idMap = { mpesa:'pm_mpesa', bank_transfer:'pm_bank_transfer', cash_on_delivery:'pm_cash_on_delivery' };
+    return document.getElementById(idMap[m]).checked;
+  });
+
+  const fd = new FormData();
+  fd.append('store_name',              document.getElementById('store_name').value.trim());
+  fd.append('store_phone',             document.getElementById('store_phone').value.trim());
+  fd.append('store_email',             document.getElementById('store_email').value.trim());
+  fd.append('delivery_fee',            document.getElementById('delivery_fee').value);
+  fd.append('free_delivery_threshold', document.getElementById('free_delivery_threshold').value);
+  fd.append('payment_methods_enabled', JSON.stringify(methods));
+
+  const d = await apiFetch('admin_settings.php?action=update', 'POST', fd);
+
+  saveBtn.disabled = false;
+  saveBtn.innerHTML = '<span data-icon="check-circle"></span> Save Settings';
+  // Re-render icons in the button
+  if (typeof renderIcons === 'function') renderIcons(saveBtn);
+
+  if (d?.success) {
+    toast(d.message || 'Settings saved successfully.');
+    showAlert(d.message || 'Settings saved successfully.', 'success');
+  } else {
+    toast(d?.message || 'Failed to save settings.', 'error');
+    showAlert(d?.message || 'Failed to save settings.', 'error');
+  }
+}
+
+function showAlert(msg, type) {
+  const el = document.getElementById('settings-alert');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = `alert alert-${type} show`;
+}
+</script>
+</body>
+</html>

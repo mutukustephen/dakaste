@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Orders — Dakaste Autoparts Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="../frontend/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- ══ SIDEBAR ══════════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <a href="dashboard.html" class="sidebar-logo" aria-label="Dakaste Autoparts Admin">
+      <img src="../frontend/images/dakaste-logo-white.svg" alt="Dakaste Autoparts" class="sidebar-logo-img" width="150" height="36">
+      <img src="../frontend/images/favicon.svg" alt="Dakaste" class="sidebar-logo-mark" width="32" height="32">
+    </a>
+    <div class="sidebar-section">Main</div>
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><span class="nav-icon" data-icon="chart-bar"></span><span>Dashboard</span></a></li>
+    </ul>
+    <div class="sidebar-section">Manage</div>
+    <ul class="sidebar-nav">
+      <li><a href="orders.html"><span class="nav-icon" data-icon="package"></span><span>Orders</span></a></li>
+      <li><a href="products.html"><span class="nav-icon" data-icon="tools"></span><span>Products</span></a></li>
+      <li><a href="users.html"><span class="nav-icon" data-icon="users"></span><span>Users</span></a></li>
+      <li><a href="promo.html"><span class="nav-icon" data-icon="tag"></span><span>Promo Codes</span></a></li>
+    </ul>
+    <div class="sidebar-section">Store</div>
+    <ul class="sidebar-nav">
+      <li><a href="/index.html" target="_blank"><span class="nav-icon" data-icon="globe"></span><span>View Store</span></a></li>
+      <li data-superadmin-only><a href="audit-log.html"><span class="nav-icon" data-icon="shield"></span><span>Audit Log</span></a></li>
+      <li data-superadmin-only><a href="settings.html"><span class="nav-icon" data-icon="settings"></span><span>Settings</span></a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebar-avatar">A</div>
+        <div>
+          <div class="sidebar-user-name" id="sidebar-admin-name">Admin</div>
+          <div class="sidebar-user-role" id="sidebar-admin-role">Admin</div>
+        </div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#" id="logout-btn"><span class="nav-icon" data-icon="log-out"></span><span>Logout</span></a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ══ TOPBAR ════════════════════════════════════════════════ -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div>
+        <div class="page-title">Orders</div>
+        <div class="breadcrumb"><a href="dashboard.html">Dashboard</a> <span>›</span> <strong>Orders</strong></div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="td-muted" style="font-size:.8rem;" id="orders-count-label">Loading…</span>
+    </div>
+  </header>
+
+  <!-- ══ MAIN ══════════════════════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- Status filter tabs -->
+    <div style="display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:1.4rem;" id="status-tabs">
+      <button class="btn btn-primary btn-sm active-tab" data-status="" onclick="setStatusTab(this,'')">All</button>
+      <button class="btn btn-ghost btn-sm" data-status="pending"    onclick="setStatusTab(this,'pending')"><span data-icon="clock"></span> Pending</button>
+      <button class="btn btn-ghost btn-sm" data-status="confirmed"  onclick="setStatusTab(this,'confirmed')"><span data-icon="check-circle"></span> Confirmed</button>
+      <button class="btn btn-ghost btn-sm" data-status="processing" onclick="setStatusTab(this,'processing')"><span data-icon="settings"></span> Processing</button>
+      <button class="btn btn-ghost btn-sm" data-status="dispatched" onclick="setStatusTab(this,'dispatched')"><span data-icon="truck"></span> Dispatched</button>
+      <button class="btn btn-ghost btn-sm" data-status="delivered"  onclick="setStatusTab(this,'delivered')"><span data-icon="package"></span> Delivered</button>
+      <button class="btn btn-ghost btn-sm" data-status="cancelled"  onclick="setStatusTab(this,'cancelled')"><span data-icon="x-circle"></span> Cancelled</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title"><span data-icon="package"></span> Order Management</span>
+        <div style="display:flex;align-items:center;gap:.6rem;">
+          <button class="btn btn-ghost btn-sm" onclick="buildExportUrl()"><span data-icon="download"></span> Export CSV</button>
+          <div class="search-box" style="max-width:260px;">
+            <span data-icon="search"></span>
+            <input type="text" id="order-search" placeholder="Ref, name, phone…">
+          </div>
+        </div>
+      </div>
+      <div class="panel-body no-pad">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Customer</th>
+                <th>Contact</th>
+                <th>Delivery</th>
+                <th>Payment</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="orders-pagination"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ══ ORDER DETAIL MODAL ════════════════════════════════════ -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <span class="modal-title" id="order-modal-title"><span data-icon="package"></span> Order Details</span>
+      <button class="modal-close" aria-label="Close" onclick="closeModal('order-modal')" data-icon="x-circle"></button>
+    </div>
+    <div class="modal-body">
+      <div id="order-modal-alert" class="alert"></div>
+
+      <!-- Two-column summary -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem;">
+        <div style="background:var(--bg);border-radius:var(--radius-sm);padding:1rem;">
+          <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin-bottom:.6rem;">Customer &amp; Delivery</div>
+          <div id="order-delivery-info" style="font-size:.84rem;line-height:1.8;color:var(--text);"></div>
+        </div>
+        <div style="background:var(--bg);border-radius:var(--radius-sm);padding:1rem;">
+          <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin-bottom:.6rem;">Payment &amp; Totals</div>
+          <div id="order-payment-info" style="font-size:.84rem;line-height:1.8;color:var(--text);"></div>
+        </div>
+      </div>
+
+      <!-- Order items table -->
+      <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin-bottom:.6rem;">Items Ordered</div>
+      <div class="table-wrap" style="margin-bottom:1.2rem;">
+        <table>
+          <thead>
+            <tr><th>SKU</th><th>Product</th><th style="text-align:right;">Unit Price</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Line Total</th></tr>
+          </thead>
+          <tbody id="order-items-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Status update -->
+      <div style="border-top:1px solid var(--border);padding-top:1rem;">
+        <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin-bottom:.8rem;">Update Order Status</div>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;">
+          <select id="new-status-select" class="form-control" style="max-width:200px;">
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="processing">Processing</option>
+            <option value="dispatched">Dispatched</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <input id="tracking-code" class="form-control" maxlength="100" placeholder="Courier tracking code" style="max-width:240px;">
+          <button class="btn btn-primary" onclick="updateOrderStatus()">Update Status</button>
+        </div>
+        <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin:.9rem 0 .6rem;">Payment Reconciliation</div>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;">
+          <select id="payment-status-select" class="form-control" style="max-width:200px;">
+            <option value="pending">Pending</option>
+            <option value="paid">Paid</option>
+            <option value="failed">Failed</option>
+            <option value="refunded">Refunded</option>
+          </select>
+          <input id="payment-reference" class="form-control" maxlength="100" placeholder="M-Pesa / bank reference" style="max-width:240px;">
+          <button class="btn btn-success" onclick="updatePaymentStatus()">Save Payment</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('order-modal')">Close</button>
+      <button class="btn btn-secondary" onclick="printInvoice()"><span data-icon="printer"></span> Print Invoice</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="../frontend/js/icons.js"></script>
+<script src="js/admin.js"></script>
+<script>
+'use strict';
+let currentPage   = 1;
+let currentStatus = '';
+let editingOrderId = null;
+
+(async () => {
+  await adminGuard();
+  loadOrders(1);
+  setupSearch();
+})();
+
+function setStatusTab(btn, status) {
+  document.querySelectorAll('#status-tabs button').forEach(b => {
+    b.classList.remove('btn-primary','active-tab');
+    b.classList.add('btn-ghost');
+  });
+  btn.classList.remove('btn-ghost');
+  btn.classList.add('btn-primary','active-tab');
+  currentStatus = status;
+  loadOrders(1);
+}
+
+async function loadOrders(page = 1) {
+  currentPage = page;
+  const search = document.getElementById('order-search').value.trim();
+  const qs     = `admin_orders.php?action=list&page=${page}&per_page=15&status=${currentStatus}&search=${encodeURIComponent(search)}`;
+  const d      = await apiFetch(qs);
+  if (!d?.success) { toast('Failed to load orders', 'error'); return; }
+
+  document.getElementById('orders-count-label').textContent = `${d.total} orders`;
+
+  const tbody = document.getElementById('orders-tbody');
+  if (!d.orders.length) {
+    tbody.innerHTML = `<tr><td colspan="10"><div class="empty-state"><div class="empty-icon">${siteIcon('package')}</div><h3>No orders found</h3></div></td></tr>`;
+  } else {
+    tbody.innerHTML = d.orders.map(o => `
+      <tr>
+        <td style="font-weight:700;font-size:.82rem;color:var(--brand);">${escHtml(o.order_ref)}</td>
+        <td>
+          <div class="td-name">${escHtml(o.customer_name)}</div>
+        </td>
+        <td>
+          <div style="font-size:.78rem;">${escHtml(o.customer_phone)}</div>
+          <div class="td-muted">${escHtml(o.customer_email || '')}</div>
+        </td>
+        <td>
+          <span class="badge badge-grey">${siteIcon(o.delivery_type === 'pickup' ? 'store' : o.delivery_type === 'courier' ? 'package' : 'truck')} ${o.delivery_type === 'pickup' ? 'Pickup' : o.delivery_type === 'courier' ? 'Courier' : 'Doorstep'}</span>
+          <div class="td-muted" style="margin-top:.2rem;">${escHtml((o.city||'') + (o.county?', '+o.county:''))}</div>
+        </td>
+        <td>
+          <span class="badge badge-info">${escHtml(o.payment_method?.replaceAll('_',' ').toUpperCase()||'—')}</span>
+          <div class="td-muted">${escHtml(o.payment_status||'pending')}</div>
+        </td>
+        <td style="text-align:center;font-weight:600;">${o.item_count}</td>
+        <td style="font-weight:700;">${fmtKES(o.total)}</td>
+        <td>${orderStatusBadge(o.status)}</td>
+        <td class="td-muted">${fmtDate(o.created_at)}</td>
+        <td>
+          <div class="td-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openOrderModal(${o.order_id})">${siteIcon('eye')} View</button>
+          </div>
+        </td>
+      </tr>`).join('');
+  }
+
+  renderPagination('orders-pagination', d.page, d.total_pages, 'loadOrders');
+}
+
+function setupSearch() {
+  let timer;
+  document.getElementById('order-search')?.addEventListener('input', () => {
+    clearTimeout(timer); timer = setTimeout(() => loadOrders(1), 320);
+  });
+}
+
+/* ── Order modal ─────────────────────────────────────────────── */
+async function openOrderModal(id) {
+  editingOrderId = id;
+  const d = await apiFetch(`admin_orders.php?action=get&id=${id}`);
+  if (!d?.success) { toast('Could not load order', 'error'); return; }
+  const o = d.order;
+
+  document.getElementById('order-modal-title').innerHTML = `${siteIcon('package')} ${escHtml(o.order_ref)}`;
+  document.getElementById('order-modal-alert').className   = 'alert';
+  document.getElementById('new-status-select').value       = o.status;
+  document.getElementById('tracking-code').value           = o.tracking_code || '';
+  document.getElementById('payment-status-select').value   = o.payment_status || 'pending';
+  document.getElementById('payment-reference').value       = o.payment_ref || '';
+
+  // Delivery info
+  document.getElementById('order-delivery-info').innerHTML = `
+    <strong>${escHtml(o.customer_name)}</strong><br>
+    ${siteIcon('phone')} ${escHtml(o.customer_phone)}<br>
+    ${siteIcon('mail')} ${escHtml(o.customer_email || '—')}<br>
+    ${o.delivery_type === 'pickup'
+      ? `${siteIcon('store')} <strong>Store Pickup</strong><br>Mombasa Road, Nairobi`
+      : `${siteIcon(o.delivery_type === 'courier' ? 'package' : 'truck')} <strong>${o.delivery_type === 'courier' ? 'Courier / Parcel Office' : 'Doorstep Delivery'}</strong><br>${escHtml(o.address || '—')}<br>${escHtml((o.city||'') + (o.county?', '+o.county:''))}${(o.lat && o.lng) ? `<br><a href="https://www.google.com/maps?q=${o.lat},${o.lng}" target="_blank" rel="noopener noreferrer" style="font-size:.78rem;">View on Google Maps</a>` : ''}`}
+    ${o.landmark ? `<br>${siteIcon('building')} ${escHtml(o.landmark)}` : ''}
+    ${o.notes    ? `<br>${siteIcon('note')} ${escHtml(o.notes)}`    : ''}`;
+
+  // Payment info
+  document.getElementById('order-payment-info').innerHTML = `
+    ${siteIcon('credit-card')} <strong>${escHtml(o.payment_method?.toUpperCase()||'—')}</strong>
+    ${o.payment_ref ? `<br>Ref: ${escHtml(o.payment_ref)}` : ''}<br>
+    <hr style="border:none;border-top:1px solid var(--border);margin:.5rem 0;">
+    Subtotal: <strong>${fmtKES(o.subtotal)}</strong><br>
+    Delivery: <strong>${fmtKES(o.delivery_fee)}</strong><br>
+    Discount: <strong>– ${fmtKES(o.discount)}</strong><br>
+    <strong style="font-size:1rem;">Total: ${fmtKES(o.total)}</strong><br>
+    <br>${siteIcon('clock')} Placed: ${fmtDateTime(o.created_at)}<br>
+    ${siteIcon('refresh')} Updated: ${fmtDateTime(o.updated_at)}`;
+
+  // Items
+  const tbody = document.getElementById('order-items-tbody');
+  if (!o.items?.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:1rem;color:var(--text-muted);">No items recorded for this order</td></tr>';
+  } else {
+    tbody.innerHTML = o.items.map(i => `
+      <tr>
+        <td style="font-size:.75rem;color:var(--brand);font-weight:600;">${escHtml(i.sku)}</td>
+        <td>${escHtml(i.product_name)}</td>
+        <td style="text-align:right;">${fmtKES(i.unit_price)}</td>
+        <td style="text-align:center;font-weight:700;">${i.qty}</td>
+        <td style="text-align:right;font-weight:700;">${fmtKES(i.line_total)}</td>
+      </tr>`).join('');
+  }
+
+  openModal('order-modal');
+}
+
+async function updateOrderStatus() {
+  const status = document.getElementById('new-status-select').value;
+  const fd     = new FormData();
+  fd.append('id', editingOrderId); fd.append('status', status);
+  fd.append('tracking_code', document.getElementById('tracking-code').value.trim());
+  const d = await apiFetch('admin_orders.php?action=update_status', 'POST', fd);
+  if (d?.success) {
+    toast(d.message);
+    const alertEl = document.getElementById('order-modal-alert');
+    alertEl.textContent = d.message; alertEl.className = 'alert alert-success show';
+    loadOrders(currentPage);
+    await openOrderModal(editingOrderId);
+  } else toast(d?.message || 'Failed', 'error');
+}
+
+async function updatePaymentStatus() {
+  const fd = new FormData();
+  fd.append('id', editingOrderId);
+  fd.append('payment_status', document.getElementById('payment-status-select').value);
+  fd.append('payment_ref', document.getElementById('payment-reference').value.trim());
+  const d = await apiFetch('admin_orders.php?action=set_payment', 'POST', fd);
+  if (d?.success) {
+    toast(d.message);
+    loadOrders(currentPage);
+    await openOrderModal(editingOrderId);
+  } else {
+    toast(d?.message || 'Failed to update payment', 'error');
+  }
+}
+
+function buildExportUrl() {
+  const search = document.getElementById('order-search').value.trim();
+  const params = new URLSearchParams();
+  if (currentStatus) params.set('status', currentStatus);
+  if (search)        params.set('search', search);
+  window.location.href = '/backend/php/admin_export.php' + (params.toString() ? '?' + params.toString() : '');
+}
+
+function printInvoice() {
+  if (!editingOrderId) return;
+  window.open('/backend/php/admin_invoice.php?id=' + editingOrderId, '_blank');
+}
+</script>
+</body>
+</html>

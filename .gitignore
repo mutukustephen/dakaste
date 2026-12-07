@@ -1,0 +1,27 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.local.php
+
+# Runtime product uploads; keep the empty directory in the repository
+/frontend/images/products/*
+!/frontend/images/products/.gitkeep
+
+# Local database exports and backups
+*.sql.gz
+*.dump
+*.backup
+*.bak
+*.sql.backup
+*.backup.sql
+backup_*.sql
+*_backup.sql
+*_dump.sql
+
+# Logs and local tooling artifacts
+*.log
+.DS_Store
+Thumbs.db
+/node_modules/
+/vendor/

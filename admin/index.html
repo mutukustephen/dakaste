@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Admin Login — Dakaste Autoparts</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="../frontend/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<div class="auth-screen">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <img src="../frontend/images/dakaste-logo.svg" alt="Dakaste Autoparts" class="admin-auth-logo-img" width="199" height="48">
+      <div class="auth-logo-text">
+        <span>Admin Control Panel</span>
+      </div>
+    </div>
+
+    <h2>Admin Sign In</h2>
+    <p>Enter your credentials to access the admin panel.</p>
+
+    <div id="form-alert" class="alert" role="alert"></div>
+
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address <span class="req">*</span></label>
+        <input type="email" id="email" name="email" class="form-control"
+          placeholder="admin@dakasteautoparts.co.ke" autocomplete="username" required>
+      </div>
+      <div class="form-group" style="margin-bottom:1.4rem;">
+        <label class="form-label" for="password">Password <span class="req">*</span></label>
+        <input type="password" id="password" name="password" class="form-control"
+          placeholder="••••••••" autocomplete="current-password" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg" id="login-btn">
+        Sign In to Admin Panel
+      </button>
+    </form>
+
+
+
+    <div style="margin-top:1rem; padding:.8rem; background:var(--info-bg); border-radius:var(--radius-sm); font-size:.75rem; color:var(--info); border:1px solid #BFDBFE;">
+      Contact your system administrator if you need access credentials.
+    </div>
+
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="../frontend/js/icons.js"></script>
+<script src="js/admin.js"></script>
+<script>
+'use strict';
+// Redirect if already logged in
+(async () => {
+  try {
+    const r = await fetch('/backend/php/admin_auth.php?action=check');
+    const d = await r.json();
+    if (d.success) window.location.href = '/admin/dashboard.html';
+  } catch {}
+})();
+
+document.getElementById('login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const alert = document.getElementById('form-alert');
+  const btn   = document.getElementById('login-btn');
+  const email    = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  alert.className = 'alert';
+  if (!email || !password) {
+    alert.textContent = 'Please enter your email and password.';
+    alert.className   = 'alert alert-error show'; return;
+  }
+
+  btn.textContent = 'Signing in…'; btn.disabled = true;
+
+  const fd = new FormData();
+  fd.append('email', email); fd.append('password', password);
+
+  const data = await apiFetch('admin_auth.php?action=login', 'POST', fd);
+  if (data?.success) {
+    alert.textContent = data.message;
+    alert.className   = 'alert alert-success show';
+    setTimeout(() => window.location.href = data.redirect || '/admin/dashboard.html', 800);
+  } else {
+    alert.textContent = data?.message || 'Login failed.';
+    alert.className   = 'alert alert-error show';
+    btn.textContent   = 'Sign In to Admin Panel'; btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

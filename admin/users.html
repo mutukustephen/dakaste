@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Users — Dakaste Autoparts Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="../frontend/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- ══ SIDEBAR ══════════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <a href="dashboard.html" class="sidebar-logo" aria-label="Dakaste Autoparts Admin">
+      <img src="../frontend/images/dakaste-logo-white.svg" alt="Dakaste Autoparts" class="sidebar-logo-img" width="150" height="36">
+      <img src="../frontend/images/favicon.svg" alt="Dakaste" class="sidebar-logo-mark" width="32" height="32">
+    </a>
+    <div class="sidebar-section">Main</div>
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><span class="nav-icon" data-icon="chart-bar"></span><span>Dashboard</span></a></li>
+    </ul>
+    <div class="sidebar-section">Manage</div>
+    <ul class="sidebar-nav">
+      <li><a href="orders.html"><span class="nav-icon" data-icon="package"></span><span>Orders</span></a></li>
+      <li><a href="products.html"><span class="nav-icon" data-icon="tools"></span><span>Products</span></a></li>
+      <li><a href="users.html"><span class="nav-icon" data-icon="users"></span><span>Users</span></a></li>
+      <li><a href="promo.html"><span class="nav-icon" data-icon="tag"></span><span>Promo Codes</span></a></li>
+    </ul>
+    <div class="sidebar-section">Store</div>
+    <ul class="sidebar-nav">
+      <li><a href="/index.html" target="_blank"><span class="nav-icon" data-icon="globe"></span><span>View Store</span></a></li>
+      <li data-superadmin-only><a href="audit-log.html"><span class="nav-icon" data-icon="shield"></span><span>Audit Log</span></a></li>
+      <li data-superadmin-only><a href="settings.html"><span class="nav-icon" data-icon="settings"></span><span>Settings</span></a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebar-avatar">A</div>
+        <div>
+          <div class="sidebar-user-name" id="sidebar-admin-name">Admin</div>
+          <div class="sidebar-user-role" id="sidebar-admin-role">Admin</div>
+        </div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#" id="logout-btn"><span class="nav-icon" data-icon="log-out"></span><span>Logout</span></a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ══ TOPBAR ════════════════════════════════════════════════ -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div>
+        <div class="page-title">Users</div>
+        <div class="breadcrumb"><a href="dashboard.html">Dashboard</a> <span>›</span> <strong>Users</strong></div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-primary btn-sm" onclick="openAddModal()"><span data-icon="plus"></span> Add User</button>
+    </div>
+  </header>
+
+  <!-- ══ MAIN ══════════════════════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- Summary cards -->
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr); margin-bottom:1.5rem;">
+      <div class="stat-card">
+        <div class="stat-info"><div class="stat-label">Total Customers</div><div class="stat-value" id="sc-total">…</div></div>
+        <div class="stat-icon blue" data-icon="user"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info"><div class="stat-label">B2B Accounts</div><div class="stat-value" id="sc-b2b">…</div></div>
+        <div class="stat-icon green" data-icon="factory"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info"><div class="stat-label">Active Users</div><div class="stat-value" id="sc-active">…</div></div>
+        <div class="stat-icon orange" data-icon="check-circle"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info"><div class="stat-label">New Today</div><div class="stat-value" id="sc-today">…</div></div>
+        <div class="stat-icon purple" data-icon="new"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title"><span data-icon="users"></span> All Users</span>
+        <span class="td-muted" id="user-count-label">Loading…</span>
+      </div>
+      <div class="panel-body">
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <div class="search-box" style="max-width:280px;">
+              <span data-icon="search"></span>
+              <input type="text" id="user-search" placeholder="Search name, email, phone…">
+            </div>
+            <select class="form-control" id="role-filter" style="max-width:150px; padding:.45rem .8rem; font-size:.82rem;">
+              <option value="">All Roles</option>
+              <option value="customer">Customer</option>
+              <option value="admin">Admin</option>
+              <option value="superadmin">Super Admin</option>
+            </select>
+            <select class="form-control" id="type-filter" style="max-width:130px; padding:.45rem .8rem; font-size:.82rem;">
+              <option value="">All Types</option>
+              <option value="B2C">B2C</option>
+              <option value="B2B">B2B</option>
+            </select>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn btn-ghost btn-sm" onclick="loadUsers(1)"><span data-icon="refresh"></span> Refresh</button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Type</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Joined</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody">
+              <tr><td colspan="9" style="text-align:center;padding:3rem;"><div class="skeleton" style="height:20px;width:200px;margin:0 auto;"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination" id="users-pagination"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ══ VIEW / EDIT USER MODAL ════════════════════════════════ -->
+<div class="modal-overlay" id="user-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="user-modal-title"><span data-icon="user"></span> User Details</span>
+      <button class="modal-close" aria-label="Close" onclick="closeModal('user-modal')" data-icon="x-circle"></button>
+    </div>
+    <div class="modal-body">
+      <div id="modal-alert" class="alert"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Full Name <span class="req">*</span></label>
+          <input type="text" id="edit-name" class="form-control" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input type="tel" id="edit-phone" class="form-control" placeholder="0712345678">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" id="edit-email" class="form-control" disabled style="background:var(--bg);">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Account Type</label>
+          <select id="edit-account-type" class="form-control">
+            <option value="B2C">B2C (Individual)</option>
+            <option value="B2B">B2B (Garage / Trade)</option>
+          </select>
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label style="display:flex;align-items:center;gap:.55rem;">
+            <input type="checkbox" id="edit-trade-approved">
+            <span>Approve wholesale pricing (superadmin only)</span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Role</label>
+          <select id="edit-role" class="form-control">
+            <option value="customer">Customer</option>
+            <option value="admin">Admin</option>
+            <option value="superadmin">Super Admin</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select id="edit-status" class="form-control">
+            <option value="1">Active</option>
+            <option value="0">Inactive</option>
+          </select>
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label class="form-label">Company Name (B2B)</label>
+          <input type="text" id="edit-company" class="form-control" placeholder="Garage or company name">
+        </div>
+      </div>
+
+      <!-- Reset password section -->
+      <div style="border-top:1px solid var(--border); padding-top:1rem; margin-top:.5rem;">
+        <div style="font-size:.78rem; font-weight:700; color:var(--text-muted); margin-bottom:.6rem; text-transform:uppercase; letter-spacing:.5px;">Reset Password</div>
+        <div class="form-row">
+          <div class="form-group" style="grid-column:1/-1;">
+            <label class="form-label">New Password <span style="color:var(--text-muted)">(leave blank to keep current)</span></label>
+            <input type="password" id="edit-new-password" class="form-control" placeholder="Min 8 characters" autocomplete="new-password">
+          </div>
+        </div>
+      </div>
+
+      <div id="edit-user-meta" style="font-size:.75rem; color:var(--text-muted); margin-top:.5rem; display:flex; gap:1.5rem; flex-wrap:wrap;"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('user-modal')">Cancel</button>
+      <button class="btn btn-danger btn-sm" id="deactivate-btn" onclick="deactivateUser()">Deactivate</button>
+      <button class="btn btn-primary" id="save-user-btn" onclick="saveUser()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADD USER MODAL ════════════════════════════════════════ -->
+<div class="modal-overlay" id="add-user-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title"><span data-icon="plus"></span> Add New User</span>
+      <button class="modal-close" aria-label="Close" onclick="closeModal('add-user-modal')" data-icon="x-circle"></button>
+    </div>
+    <div class="modal-body">
+      <div id="add-modal-alert" class="alert"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Full Name <span class="req">*</span></label>
+          <input type="text" id="new-name" class="form-control" placeholder="John Kamau">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone <span class="req">*</span></label>
+          <input type="tel" id="new-phone" class="form-control" placeholder="0712345678">
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label class="form-label">Email <span class="req">*</span></label>
+          <input type="email" id="new-email" class="form-control" placeholder="user@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Account Type</label>
+          <select id="new-account-type" class="form-control">
+            <option value="B2C">B2C (Individual)</option>
+            <option value="B2B">B2B (Garage)</option>
+          </select>
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label style="display:flex;align-items:center;gap:.55rem;">
+            <input type="checkbox" id="new-trade-approved">
+            <span>Approve wholesale pricing (superadmin only)</span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Role</label>
+          <select id="new-role" class="form-control">
+            <option value="customer">Customer</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label class="form-label">Company Name (B2B only)</label>
+          <input type="text" id="new-company" class="form-control" placeholder="Workshop name">
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label class="form-label">Password <span class="req">*</span></label>
+          <input type="password" id="new-password" class="form-control" placeholder="Min 8 chars, 1 upper, 1 number" autocomplete="new-password">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('add-user-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="createUser()">Create User</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="../frontend/js/icons.js"></script>
+<script src="js/admin.js"></script>
+<script>
+'use strict';
+let currentPage = 1;
+let editingId   = null;
+
+(async () => {
+  await adminGuard();
+  loadUserStats();
+  loadUsers(1);
+  setupSearch();
+})();
+
+/* ── Stats ──────────────────────────────────────────────────── */
+async function loadUserStats() {
+  const d = await apiFetch('admin_dashboard.php?action=stats');
+  if (!d?.success) return;
+  document.getElementById('sc-total').textContent  = d.stats.users.total;
+  document.getElementById('sc-b2b').textContent    = d.stats.users.b2b;
+  document.getElementById('sc-today').textContent  = d.stats.users.new_today;
+  // active count — fetch separately
+  const a = await apiFetch('admin_users.php?action=list&per_page=1&page=1');
+  document.getElementById('sc-active').textContent = a?.total || '—';
+}
+
+/* ── Load users table ────────────────────────────────────────── */
+async function loadUsers(page = 1) {
+  currentPage = page;
+  const search = document.getElementById('user-search').value.trim();
+  const role   = document.getElementById('role-filter').value;
+  const type   = document.getElementById('type-filter').value;
+  let   qs     = `admin_users.php?action=list&page=${page}&per_page=15&search=${encodeURIComponent(search)}&role=${role}`;
+  // type filter not in API directly — handled client side after fetch for now
+
+  const d = await apiFetch(qs);
+  if (!d?.success) { toast('Failed to load users', 'error'); return; }
+
+  let users = d.users;
+  if (type) users = users.filter(u => u.account_type === type);
+
+  document.getElementById('user-count-label').textContent = `${d.total} users total`;
+
+  const tbody = document.getElementById('users-tbody');
+  if (!users.length) {
+    tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state"><div class="empty-icon">${siteIcon('users')}</div><h3>No users found</h3><p>Try adjusting your search filters.</p></div></td></tr>`;
+  } else {
+    tbody.innerHTML = users.map(u => `
+      <tr>
+        <td class="td-muted" style="font-size:.75rem;">${u.user_id}</td>
+        <td>
+          <div class="td-name">${escHtml(u.full_name)}</div>
+          ${u.company_name ? `<div class="td-muted">${escHtml(u.company_name)}</div>` : ''}
+        </td>
+        <td>${escHtml(u.email)}</td>
+        <td>${escHtml(u.phone)}</td>
+        <td>
+          <span class="badge ${u.account_type==='B2B'?'badge-info':'badge-grey'}">${u.account_type}</span>
+          ${u.account_type === 'B2B' ? `<div class="td-muted">${u.is_trade_approved == '1' ? 'Trade approved' : 'Approval pending'}</div>` : ''}
+        </td>
+        <td>${roleBadge(u.role)}</td>
+        <td>
+          <span class="badge ${u.is_active=='1'?'badge-success':'badge-danger'}">
+            <span class="status-dot ${u.is_active=='1'?'dot-green':'dot-red'}"></span>
+            ${u.is_active=='1'?'Active':'Inactive'}
+          </span>
+        </td>
+        <td class="td-muted">${fmtDate(u.created_at)}</td>
+        <td>
+          <div class="td-actions">
+            <button class="btn btn-ghost btn-sm btn-icon-only" title="Edit" aria-label="Edit user" onclick="openEditModal(${u.user_id})">${siteIcon('edit')}</button>
+            <button class="btn btn-warning btn-sm btn-icon-only" title="Toggle active" aria-label="Toggle user active" onclick="toggleActive(${u.user_id})">${siteIcon('refresh')}</button>
+          </div>
+        </td>
+      </tr>`).join('');
+  }
+
+  renderPagination('users-pagination', d.page, d.total_pages, 'loadUsers');
+}
+
+/* ── Search debounce ─────────────────────────────────────────── */
+function setupSearch() {
+  let timer;
+  ['user-search','role-filter','type-filter'].forEach(id => {
+    document.getElementById(id)?.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => loadUsers(1), 320); });
+  });
+}
+
+/* ── Edit modal ──────────────────────────────────────────────── */
+async function openEditModal(id) {
+  editingId = id;
+  const d = await apiFetch(`admin_users.php?action=get&id=${id}`);
+  if (!d?.success) { toast('Could not load user', 'error'); return; }
+  const u = d.user;
+
+  document.getElementById('user-modal-title').innerHTML = `${siteIcon('edit')} Edit — ${escHtml(u.full_name)}`;
+  document.getElementById('edit-name').value         = u.full_name;
+  document.getElementById('edit-phone').value        = u.phone;
+  document.getElementById('edit-email').value        = u.email;
+  document.getElementById('edit-account-type').value = u.account_type;
+  document.getElementById('edit-trade-approved').checked = u.account_type === 'B2B' && u.is_trade_approved == '1';
+  document.getElementById('edit-role').value         = u.role;
+  document.getElementById('edit-status').value       = u.is_active;
+  document.getElementById('edit-company').value      = u.company_name || '';
+  document.getElementById('edit-new-password').value = '';
+  document.getElementById('modal-alert').className   = 'alert';
+  document.getElementById('edit-user-meta').innerHTML =
+    `<span>${siteIcon('cart')} Orders: <strong>${u.order_count}</strong></span>
+     <span>${siteIcon('calendar')} Joined: <strong>${fmtDate(u.created_at)}</strong></span>
+     <span>${siteIcon('refresh')} Updated: <strong>${fmtDate(u.updated_at)}</strong></span>`;
+
+  openModal('user-modal');
+}
+
+async function saveUser() {
+  if (!editingId) return;
+  const fd = new FormData();
+  fd.append('id',           editingId);
+  fd.append('full_name',    document.getElementById('edit-name').value.trim());
+  fd.append('phone',        document.getElementById('edit-phone').value.trim());
+  fd.append('account_type', document.getElementById('edit-account-type').value);
+  fd.append('is_trade_approved', document.getElementById('edit-trade-approved').checked ? '1' : '0');
+  fd.append('role',         document.getElementById('edit-role').value);
+  fd.append('is_active',    document.getElementById('edit-status').value);
+  fd.append('company_name', document.getElementById('edit-company').value.trim());
+
+  const d = await apiFetch(`admin_users.php?action=update&id=${editingId}`, 'POST', fd);
+  if (!d?.success) { showModalAlert('modal-alert', d?.message || 'Update failed', 'error'); return; }
+
+  // Reset password if provided
+  const newPw = document.getElementById('edit-new-password').value;
+  if (newPw.length >= 8) {
+    const pfd = new FormData();
+    pfd.append('id', editingId); pfd.append('password', newPw);
+    await apiFetch('admin_users.php?action=reset_password', 'POST', pfd);
+  }
+
+  toast('User updated successfully');
+  closeModal('user-modal');
+  loadUsers(currentPage);
+}
+
+async function toggleActive(id) {
+  const fd = new FormData(); fd.append('id', id);
+  const d  = await apiFetch('admin_users.php?action=toggle_active', 'POST', fd);
+  if (d?.success) { toast(d.message); loadUsers(currentPage); }
+  else toast(d?.message || 'Failed', 'error');
+}
+
+async function deactivateUser() {
+  if (!editingId) return;
+  confirmAction('Deactivate this user? They will no longer be able to log in.', async () => {
+    const fd = new FormData(); fd.append('id', editingId);
+    const d  = await apiFetch('admin_users.php?action=delete', 'POST', fd);
+    if (d?.success) { toast(d.message, 'info'); closeModal('user-modal'); loadUsers(currentPage); }
+    else toast(d?.message || 'Failed', 'error');
+  });
+}
+
+/* ── Add user modal ──────────────────────────────────────────── */
+function openAddModal() {
+  ['new-name','new-phone','new-email','new-company','new-password'].forEach(id => { const el = document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('new-account-type').value = 'B2C';
+  document.getElementById('new-trade-approved').checked = false;
+  document.getElementById('new-role').value         = 'customer';
+  document.getElementById('add-modal-alert').className = 'alert';
+  openModal('add-user-modal');
+}
+
+async function createUser() {
+  const fd = new FormData();
+  fd.append('full_name',    document.getElementById('new-name').value.trim());
+  fd.append('phone',        document.getElementById('new-phone').value.trim());
+  fd.append('email',        document.getElementById('new-email').value.trim());
+  fd.append('account_type', document.getElementById('new-account-type').value);
+  fd.append('is_trade_approved', document.getElementById('new-trade-approved').checked ? '1' : '0');
+  fd.append('role',         document.getElementById('new-role').value);
+  fd.append('company_name', document.getElementById('new-company').value.trim());
+  fd.append('password',     document.getElementById('new-password').value);
+
+  const d = await apiFetch('admin_users.php?action=create', 'POST', fd);
+  if (d?.success) { toast('User created successfully'); closeModal('add-user-modal'); loadUsers(1); }
+  else showModalAlert('add-modal-alert', d?.message || 'Create failed', 'error');
+}
+
+function showModalAlert(id, msg, type) {
+  const el = document.getElementById(id);
+  if (el) { el.textContent = msg; el.className = `alert alert-${type} show`; }
+}
+</script>
+</body>
+</html>

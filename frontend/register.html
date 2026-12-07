@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Dakaste Autoparts</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <div class="auth-container" style="max-width:1000px;">
+
+      <!-- Left panel -->
+      <div class="auth-side">
+        <div>
+          <a href="../index.html" class="logo" aria-label="Dakaste Autoparts — Home" style="margin-bottom:2rem; display:inline-flex;">
+            <img src="images/dakaste-logo-white.svg" alt="Dakaste Autoparts" class="auth-logo-img" width="199" height="48">
+          </a>
+          <div class="auth-side-title">Join Dakaste Autoparts</div>
+          <p class="auth-side-desc">Create your free account and shop motor parts for vehicles, tractors, motorcycles, engines, and more.</p>
+          <ul class="auth-side-features">
+            <li><span data-icon="check-circle"></span> Browse the live parts catalog</li>
+            <li><span data-icon="check-circle"></span> Save order history and track orders</li>
+            <li><span data-icon="check-circle"></span> Ask the store to review trade pricing</li>
+          </ul>
+        </div>
+        <div style="font-size:.78rem; color:rgba(255,255,255,.35); margin-top:2rem;">
+          Already have an account? <a href="login.html" style="color:rgba(255,255,255,.65); font-weight:600;">Sign In <span data-icon="arrow-right"></span></a>
+        </div>
+      </div>
+
+      <!-- Right form panel -->
+      <div class="auth-form-side" style="overflow-y:auto; max-height:100vh; padding:2rem 2.5rem;">
+        <h2>Create Account</h2>
+        <p class="subtitle">Create a customer account to browse and check out.</p>
+
+        <div id="form-alert" class="alert" role="alert"></div>
+
+        <form id="register-form" novalidate>
+
+          <p class="alert" style="display:block;margin-bottom:1rem;">
+            Trade pricing is enabled only after store review. Create your customer account first, then contact us to request trade access.
+          </p>
+
+          <div class="form-grid" style="margin-bottom:0;">
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label class="form-label" for="full_name">Full Name <span class="required" style="color:var(--primary);">*</span></label>
+              <input type="text" id="full_name" name="full_name" class="form-control"
+                placeholder="e.g. John Kamau" autocomplete="name" required aria-describedby="err-name">
+              <span class="field-error" id="err-name"></span>
+            </div>
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label class="form-label" for="phone">Phone Number <span class="required" style="color:var(--primary);">*</span></label>
+              <input type="tel" id="phone" name="phone" class="form-control"
+                placeholder="0712345678" autocomplete="tel" required aria-describedby="err-phone">
+              <span class="field-error" id="err-phone"></span>
+            </div>
+            <div class="form-group full" style="margin-bottom:1rem;">
+              <label class="form-label" for="email">Email Address <span class="required" style="color:var(--primary);">*</span></label>
+              <input type="email" id="email" name="email" class="form-control"
+                placeholder="john@example.com" autocomplete="email" required aria-describedby="err-email">
+              <span class="field-error" id="err-email"></span>
+            </div>
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label class="form-label" for="password">Password <span class="required" style="color:var(--primary);">*</span></label>
+              <input type="password" id="password" name="password" class="form-control"
+                placeholder="Min 8 chars, 1 uppercase, 1 number" autocomplete="new-password" required aria-describedby="err-password">
+              <span class="field-error" id="err-password"></span>
+            </div>
+            <div class="form-group" style="margin-bottom:1.4rem;">
+              <label class="form-label" for="confirm_password">Confirm Password <span class="required" style="color:var(--primary);">*</span></label>
+              <input type="password" id="confirm_password" name="confirm_password" class="form-control"
+                placeholder="Repeat your password" autocomplete="new-password" required aria-describedby="err-confirm">
+              <span class="field-error" id="err-confirm"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg form-submit">
+            Create Account <span data-icon="arrow-right"></span>
+          </button>
+        </form>
+
+        <div class="auth-form-footer">
+          Already have an account? <a href="login.html">Sign in <span data-icon="arrow-right"></span></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="toast" role="alert" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

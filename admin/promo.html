@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Promo Codes — Dakaste Autoparts Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="../frontend/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- ══ SIDEBAR ══════════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <a href="dashboard.html" class="sidebar-logo" aria-label="Dakaste Autoparts Admin">
+      <img src="../frontend/images/dakaste-logo-white.svg" alt="Dakaste Autoparts" class="sidebar-logo-img" width="150" height="36">
+      <img src="../frontend/images/favicon.svg" alt="Dakaste" class="sidebar-logo-mark" width="32" height="32">
+    </a>
+
+    <div class="sidebar-section">Main</div>
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><span class="nav-icon" data-icon="chart-bar"></span><span>Dashboard</span></a></li>
+    </ul>
+
+    <div class="sidebar-section">Manage</div>
+    <ul class="sidebar-nav">
+      <li><a href="orders.html"><span class="nav-icon" data-icon="package"></span><span>Orders</span></a></li>
+      <li><a href="products.html"><span class="nav-icon" data-icon="tools"></span><span>Products</span></a></li>
+      <li><a href="users.html"><span class="nav-icon" data-icon="users"></span><span>Users</span></a></li>
+      <li class="active"><a href="promo.html"><span class="nav-icon" data-icon="tag"></span><span>Promo Codes</span></a></li>
+    </ul>
+
+    <div class="sidebar-section">Store</div>
+    <ul class="sidebar-nav">
+      <li><a href="/index.html" target="_blank"><span class="nav-icon" data-icon="globe"></span><span>View Store</span></a></li>
+      <li data-superadmin-only><a href="audit-log.html"><span class="nav-icon" data-icon="shield"></span><span>Audit Log</span></a></li>
+      <li data-superadmin-only><a href="settings.html"><span class="nav-icon" data-icon="settings"></span><span>Settings</span></a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebar-avatar">A</div>
+        <div>
+          <div class="sidebar-user-name" id="sidebar-admin-name">Admin</div>
+          <div class="sidebar-user-role" id="sidebar-admin-role">Admin</div>
+        </div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#" id="logout-btn"><span class="nav-icon" data-icon="log-out"></span><span>Logout</span></a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ══ TOPBAR ════════════════════════════════════════════════ -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div>
+        <div class="page-title">Promo Codes</div>
+        <div class="breadcrumb"><a href="dashboard.html">Dashboard</a> <span>›</span> <strong>Promo Codes</strong></div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-primary btn-sm" onclick="openAddModal()"><span data-icon="plus"></span> Add Promo Code</button>
+    </div>
+  </header>
+
+  <!-- ══ MAIN ══════════════════════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- Summary cards -->
+    <div class="stats-grid" style="grid-template-columns:repeat(3,1fr); margin-bottom:1.5rem;">
+      <div class="stat-card">
+        <div class="stat-info"><div class="stat-label">Total Codes</div><div class="stat-value" id="sc-total">…</div></div>
+        <div class="stat-icon blue" data-icon="tag"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info"><div class="stat-label">Active Codes</div><div class="stat-value" id="sc-active">…</div></div>
+        <div class="stat-icon green" data-icon="check-circle"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info"><div class="stat-label">Total Used</div><div class="stat-value" id="sc-used">…</div></div>
+        <div class="stat-icon orange" data-icon="refresh"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title"><span data-icon="tag"></span> All Promo Codes</span>
+        <span class="td-muted" id="promo-count-label">Loading…</span>
+      </div>
+      <div class="panel-body">
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <div class="toolbar-left"></div>
+          <div class="toolbar-right">
+            <button class="btn btn-ghost btn-sm" onclick="loadPromos(1)"><span data-icon="refresh"></span> Refresh</button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Type</th>
+                <th>Value</th>
+                <th>Min Order</th>
+                <th>Usage</th>
+                <th>Expiry</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="promos-tbody">
+              <tr><td colspan="8" style="text-align:center;padding:3rem;"><div class="skeleton" style="height:20px;width:200px;margin:0 auto;"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination" id="promos-pagination"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ══ ADD PROMO CODE MODAL ══════════════════════════════════ -->
+<div class="modal-overlay" id="add-promo-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title"><span data-icon="plus"></span> Add Promo Code</span>
+      <button class="modal-close" aria-label="Close" onclick="closeModal('add-promo-modal')" data-icon="x-circle"></button>
+    </div>
+    <div class="modal-body">
+      <div id="add-promo-alert" class="alert"></div>
+      <div class="form-row">
+        <div class="form-group" style="grid-column:1/-1;">
+          <label class="form-label">Code <span class="req">*</span></label>
+          <input type="text" id="new-code" class="form-control" placeholder="e.g. SAVE20" autocomplete="off" style="text-transform:uppercase;">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Type <span class="req">*</span></label>
+          <select id="new-type" class="form-control">
+            <option value="percent">Percent (%)</option>
+            <option value="fixed_kes">Fixed Amount (KES)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Value <span class="req">*</span></label>
+          <input type="number" id="new-value" class="form-control" placeholder="e.g. 10" min="0.01" step="0.01">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Min Order Amount (KES)</label>
+          <input type="number" id="new-min-order" class="form-control" placeholder="0" min="0" step="1" value="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Usage Limit <span style="color:var(--text-muted)">(0 = unlimited)</span></label>
+          <input type="number" id="new-usage-limit" class="form-control" placeholder="0" min="0" step="1" value="0">
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label class="form-label">Expiry Date <span style="color:var(--text-muted)">(optional)</span></label>
+          <input type="date" id="new-expiry" class="form-control">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('add-promo-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="createPromo()"><span data-icon="plus"></span> Create Code</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="../frontend/js/icons.js"></script>
+<script src="js/admin.js"></script>
+<script>
+'use strict';
+let currentPage = 1;
+let allCodes    = [];
+
+(async () => {
+  await adminGuard();
+  loadPromos(1);
+})();
+
+/* ── Load promos table ───────────────────────────────────────── */
+async function loadPromos(page = 1) {
+  currentPage = page;
+  const d = await apiFetch(`admin_promo.php?action=list&page=${page}&per_page=20`);
+  if (!d?.success) { toast('Failed to load promo codes', 'error'); return; }
+
+  allCodes = d.codes || [];
+
+  // Update summary cards
+  const total  = d.total || 0;
+  const active = allCodes.filter(c => c.is_active == 1).length;
+  const used   = allCodes.reduce((sum, c) => sum + (parseInt(c.times_used, 10) || 0), 0);
+
+  // For accurate stats across all pages, re-fetch with high per_page when on page 1
+  if (page === 1) {
+    updateSummaryCards(total, active, used, d.total_pages === 1);
+    if (d.total_pages > 1) {
+      loadAllForStats(total);
+    }
+  }
+
+  document.getElementById('promo-count-label').textContent = `${total} code${total !== 1 ? 's' : ''} total`;
+
+  const tbody = document.getElementById('promos-tbody');
+  if (!allCodes.length) {
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="empty-icon">${siteIcon('tag')}</div><h3>No promo codes</h3><p>Add your first promo code using the button above.</p></div></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = allCodes.map(c => promoRow(c)).join('');
+  renderPagination('promos-pagination', d.page, d.total_pages, 'loadPromos');
+}
+
+async function loadAllForStats(total) {
+  const d = await apiFetch(`admin_promo.php?action=list&page=1&per_page=${total}`);
+  if (!d?.success) return;
+  const codes  = d.codes || [];
+  const active = codes.filter(c => c.is_active == 1).length;
+  const used   = codes.reduce((sum, c) => sum + (parseInt(c.times_used, 10) || 0), 0);
+  updateSummaryCards(total, active, used, true);
+}
+
+function updateSummaryCards(total, active, used, final) {
+  document.getElementById('sc-total').textContent  = total;
+  document.getElementById('sc-active').textContent = final ? active : '…';
+  document.getElementById('sc-used').textContent   = final ? used   : '…';
+}
+
+/* ── Build a table row ───────────────────────────────────────── */
+function promoRow(c) {
+  const typeBadge   = c.type === 'percent'
+    ? `<span class="badge badge-info">%&nbsp;Percent</span>`
+    : `<span class="badge badge-grey">KES&nbsp;Fixed</span>`;
+
+  const valueStr    = c.type === 'percent'
+    ? `${parseFloat(c.value)}%`
+    : `KES ${Number(c.value).toLocaleString()}`;
+
+  const minOrderStr = parseFloat(c.min_order_amount) > 0
+    ? `KES ${Number(c.min_order_amount).toLocaleString()}`
+    : `<span class="td-muted">None</span>`;
+
+  const usageLimit  = parseInt(c.usage_limit, 10);
+  const timesUsed   = parseInt(c.times_used,  10);
+  const usageStr    = usageLimit > 0
+    ? `${timesUsed} / ${usageLimit}`
+    : `${timesUsed} / ∞`;
+
+  const expiryStr   = c.expiry_date
+    ? fmtDate(c.expiry_date)
+    : `<span class="td-muted">No expiry</span>`;
+
+  const statusBadge = c.is_active == 1
+    ? `<span class="badge badge-success"><span class="status-dot dot-green"></span>Active</span>`
+    : `<span class="badge badge-danger"><span class="status-dot dot-red"></span>Inactive</span>`;
+
+  const toggleTitle = c.is_active == 1 ? 'Deactivate' : 'Activate';
+
+  const canDelete   = timesUsed === 0;
+  const deleteBtn   = canDelete
+    ? `<button class="btn btn-danger btn-sm btn-icon-only" title="Delete" aria-label="Delete promo code" onclick="deletePromo(${c.code_id}, '${escHtml(c.code)}')">${siteIcon('trash')}</button>`
+    : `<button class="btn btn-ghost btn-sm btn-icon-only" title="Cannot delete a used code" aria-label="Cannot delete a used code" disabled style="opacity:.38;cursor:not-allowed;">${siteIcon('trash')}</button>`;
+
+  return `
+    <tr>
+      <td><strong style="font-family:monospace;">${escHtml(c.code)}</strong></td>
+      <td>${typeBadge}</td>
+      <td>${escHtml(valueStr)}</td>
+      <td>${minOrderStr}</td>
+      <td class="td-muted">${escHtml(usageStr)}</td>
+      <td class="td-muted">${expiryStr}</td>
+      <td>${statusBadge}</td>
+      <td>
+        <div class="td-actions">
+          <button class="btn btn-ghost btn-sm btn-icon-only" title="${toggleTitle}" aria-label="${toggleTitle} promo code" onclick="togglePromo(${c.code_id})">${siteIcon('refresh')}</button>
+          ${deleteBtn}
+        </div>
+      </td>
+    </tr>`;
+}
+
+/* ── Toggle active ───────────────────────────────────────────── */
+async function togglePromo(id) {
+  const fd = new FormData();
+  fd.append('id', id);
+  const d = await apiFetch(`admin_promo.php?action=toggle_active&id=${id}`, 'POST', fd);
+  if (d?.success) { toast(d.message); loadPromos(currentPage); }
+  else toast(d?.message || 'Failed', 'error');
+}
+
+/* ── Delete ──────────────────────────────────────────────────── */
+async function deletePromo(id, code) {
+  confirmAction(`Delete promo code "${code}"? This cannot be undone.`, async () => {
+    const fd = new FormData();
+    fd.append('id', id);
+    const d = await apiFetch(`admin_promo.php?action=delete&id=${id}`, 'POST', fd);
+    if (d?.success) { toast(d.message, 'info'); loadPromos(currentPage); }
+    else toast(d?.message || 'Failed', 'error');
+  });
+}
+
+/* ── Add promo modal ─────────────────────────────────────────── */
+function openAddModal() {
+  ['new-code', 'new-value', 'new-expiry'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('new-type').value        = 'percent';
+  document.getElementById('new-min-order').value   = '0';
+  document.getElementById('new-usage-limit').value = '0';
+  document.getElementById('add-promo-alert').className = 'alert';
+  openModal('add-promo-modal');
+}
+
+async function createPromo() {
+  const code       = document.getElementById('new-code').value.trim().toUpperCase();
+  const type       = document.getElementById('new-type').value;
+  const value      = document.getElementById('new-value').value.trim();
+  const minOrder   = document.getElementById('new-min-order').value.trim();
+  const usageLimit = document.getElementById('new-usage-limit').value.trim();
+  const expiry     = document.getElementById('new-expiry').value;
+
+  if (!code) { showPromoAlert('Promo code is required.', 'error'); return; }
+  if (!value || parseFloat(value) <= 0) { showPromoAlert('Value must be greater than 0.', 'error'); return; }
+
+  const fd = new FormData();
+  fd.append('code',             code);
+  fd.append('type',             type);
+  fd.append('value',            value);
+  fd.append('min_order_amount', minOrder || '0');
+  fd.append('usage_limit',      usageLimit || '0');
+  if (expiry) fd.append('expiry_date', expiry);
+
+  const d = await apiFetch('admin_promo.php?action=create', 'POST', fd);
+  if (d?.success) {
+    toast(d.message || 'Promo code created.');
+    closeModal('add-promo-modal');
+    loadPromos(1);
+  } else {
+    showPromoAlert(d?.message || 'Failed to create promo code.', 'error');
+  }
+}
+
+function showPromoAlert(msg, type) {
+  const el = document.getElementById('add-promo-alert');
+  if (el) { el.textContent = msg; el.className = `alert alert-${type} show`; }
+}
+</script>
+</body>
+</html>

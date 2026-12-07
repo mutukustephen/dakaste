@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Products — Dakaste Autoparts Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="../frontend/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- ══ SIDEBAR ══════════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <a href="dashboard.html" class="sidebar-logo" aria-label="Dakaste Autoparts Admin">
+      <img src="../frontend/images/dakaste-logo-white.svg" alt="Dakaste Autoparts" class="sidebar-logo-img" width="150" height="36">
+      <img src="../frontend/images/favicon.svg" alt="Dakaste" class="sidebar-logo-mark" width="32" height="32">
+    </a>
+    <div class="sidebar-section">Main</div>
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><span class="nav-icon" data-icon="chart-bar"></span><span>Dashboard</span></a></li>
+    </ul>
+    <div class="sidebar-section">Manage</div>
+    <ul class="sidebar-nav">
+      <li><a href="orders.html"><span class="nav-icon" data-icon="package"></span><span>Orders</span></a></li>
+      <li><a href="products.html"><span class="nav-icon" data-icon="tools"></span><span>Products</span></a></li>
+      <li><a href="users.html"><span class="nav-icon" data-icon="users"></span><span>Users</span></a></li>
+      <li><a href="promo.html"><span class="nav-icon" data-icon="tag"></span><span>Promo Codes</span></a></li>
+    </ul>
+    <div class="sidebar-section">Store</div>
+    <ul class="sidebar-nav">
+      <li><a href="/index.html" target="_blank"><span class="nav-icon" data-icon="globe"></span><span>View Store</span></a></li>
+      <li data-superadmin-only><a href="audit-log.html"><span class="nav-icon" data-icon="shield"></span><span>Audit Log</span></a></li>
+      <li data-superadmin-only><a href="settings.html"><span class="nav-icon" data-icon="settings"></span><span>Settings</span></a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebar-avatar">A</div>
+        <div>
+          <div class="sidebar-user-name" id="sidebar-admin-name">Admin</div>
+          <div class="sidebar-user-role" id="sidebar-admin-role">Admin</div>
+        </div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#" id="logout-btn"><span class="nav-icon" data-icon="log-out"></span><span>Logout</span></a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ══ TOPBAR ════════════════════════════════════════════════ -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div>
+        <div class="page-title">Products &amp; Stock</div>
+        <div class="breadcrumb"><a href="dashboard.html">Dashboard</a> <span>›</span> <strong>Products</strong></div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-primary btn-sm" onclick="openAddProductModal()"><span data-icon="plus"></span> Add Product</button>
+    </div>
+  </header>
+
+  <!-- ══ MAIN ══════════════════════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- Summary cards -->
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr); margin-bottom:1.5rem;">
+      <div class="stat-card">
+        <div class="stat-info"><div class="stat-label">Total Products</div><div class="stat-value" id="sp-total">…</div></div>
+        <div class="stat-icon blue" data-icon="tools"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info"><div class="stat-label">Categories</div><div class="stat-value" id="sp-cats">10</div></div>
+        <div class="stat-icon green" data-icon="folder"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info"><div class="stat-label">Low Stock (≤20)</div><div class="stat-value" id="sp-low">…</div></div>
+        <div class="stat-icon orange" data-icon="alert"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info"><div class="stat-label">Out of Stock</div><div class="stat-value" id="sp-out">…</div></div>
+        <div class="stat-icon red" data-icon="x-circle"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title"><span data-icon="tools"></span> All Products</span>
+        <span class="td-muted" id="product-count-label">Loading…</span>
+      </div>
+      <div class="panel-body">
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <div class="search-box" style="max-width:280px;">
+              <span data-icon="search"></span>
+              <input type="text" id="prod-search" placeholder="Search name, SKU…">
+            </div>
+            <select class="form-control" id="cat-filter" style="max-width:170px; padding:.45rem .8rem; font-size:.82rem;">
+              <option value="">All Categories</option>
+            </select>
+            <select class="form-control" id="stock-filter" style="max-width:150px; padding:.45rem .8rem; font-size:.82rem;">
+              <option value="all">All Stock</option>
+              <option value="low">Low Stock</option>
+              <option value="out">Out of Stock</option>
+              <option value="ok">In Stock</option>
+            </select>
+            <select class="form-control" id="active-filter" style="max-width:130px; padding:.45rem .8rem; font-size:.82rem;">
+              <option value="all">All Status</option>
+              <option value="1">Active</option>
+              <option value="0">Inactive</option>
+            </select>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn btn-ghost btn-sm" onclick="loadProducts(1)"><span data-icon="refresh"></span> Refresh</button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>SKU</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Retail Price</th>
+                <th>Wholesale</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="products-pagination"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ══ EDIT PRODUCT MODAL ════════════════════════════════════ -->
+<div class="modal-overlay" id="product-modal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <span class="modal-title" id="product-modal-title"><span data-icon="edit"></span> Edit Product</span>
+      <button class="modal-close" aria-label="Close" onclick="closeModal('product-modal')" data-icon="x-circle"></button>
+    </div>
+    <div class="modal-body">
+      <div id="prod-modal-alert" class="alert"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">SKU</label>
+          <input type="text" id="prod-sku" class="form-control" disabled style="background:var(--bg);">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category <span class="req">*</span></label>
+          <input type="text" id="prod-category" class="form-control" placeholder="e.g. Brakes">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Vehicle types</label>
+          <input type="text" id="prod-vehicle-types" class="form-control" placeholder="Car,Tractor,Motorcycle">
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label class="form-label">Product Name <span class="req">*</span></label>
+          <input type="text" id="prod-name" class="form-control" placeholder="Full product name">
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label class="form-label">Description</label>
+          <textarea id="prod-desc" class="form-control" rows="2" style="resize:vertical;"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Compatible Makes</label>
+          <input type="text" id="prod-makes" class="form-control" placeholder="Toyota,Nissan,Honda">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Compatible Models</label>
+          <input type="text" id="prod-models" class="form-control" placeholder="Corolla,Fielder,Allex">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Engines / codes</label>
+          <input type="text" id="prod-engines" class="form-control" placeholder="4D56,1NZ-FE,Universal">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Compatible years</label>
+          <input type="text" id="prod-years" class="form-control" placeholder="2010-2025 or Universal">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Retail Price (KES) <span class="req">*</span></label>
+          <input type="number" id="prod-retail" class="form-control" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Wholesale Price (KES) <span class="req">*</span></label>
+          <input type="number" id="prod-wholesale" class="form-control" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Product Image</label>
+          <input type="file" accept="image/*" id="prod-image-file" class="form-control" style="font-size:.82rem;" onchange="uploadProductImage('prod-image-file','prod-image','prod-image-preview')">
+          <input type="text" id="prod-image" class="form-control" placeholder="or paste URL" style="margin-top:.4rem; font-size:.8rem;">
+          <img id="prod-image-preview" style="max-height:80px; border-radius:6px; margin-top:6px; display:none;" alt="Preview">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select id="prod-status" class="form-control">
+            <option value="1">Active</option>
+            <option value="0">Inactive (Hidden)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Stock adjustment -->
+      <div style="border-top:1px solid var(--border); padding-top:1rem; margin-top:.5rem;">
+        <div style="font-size:.78rem;font-weight:700;color:var(--text-muted);margin-bottom:.8rem;text-transform:uppercase;letter-spacing:.5px;"><span data-icon="package"></span> Stock Management</div>
+        <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+          <div>
+            <div class="form-label">Current Stock</div>
+            <div style="font-size:1.5rem;font-weight:800;color:var(--text);" id="current-stock-display">—</div>
+          </div>
+          <div class="form-group" style="margin:0; flex:1; min-width:120px;">
+            <label class="form-label">Adjustment</label>
+            <select id="stock-adj-type" class="form-control">
+              <option value="set">Set exact qty</option>
+              <option value="add">Add to stock</option>
+              <option value="subtract">Remove from stock</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0; flex:1; min-width:100px;">
+            <label class="form-label">Quantity</label>
+            <input type="number" id="stock-adj-qty" class="form-control" min="0" value="0">
+          </div>
+          <button class="btn btn-success btn-sm" style="margin-top:1.2rem;" onclick="updateStock()">Update Stock</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('product-modal')">Cancel</button>
+      <button class="btn btn-danger btn-sm" onclick="toggleProductActive()">Toggle Active</button>
+      <button class="btn btn-primary" onclick="saveProduct()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADD PRODUCT MODAL ═════════════════════════════════════ -->
+<div class="modal-overlay" id="add-product-modal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <span class="modal-title"><span data-icon="plus"></span> Add New Product</span>
+      <button class="modal-close" aria-label="Close" onclick="closeModal('add-product-modal')" data-icon="x-circle"></button>
+    </div>
+    <div class="modal-body">
+      <div id="add-prod-alert" class="alert"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">SKU <span class="req">*</span></label>
+          <input type="text" id="new-sku" class="form-control" placeholder="SP-XXX-001">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category <span class="req">*</span></label>
+          <input type="text" id="new-cat" class="form-control" placeholder="e.g. Brakes">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Vehicle types</label>
+          <input type="text" id="new-vehicle-types" class="form-control" placeholder="Car,Tractor,Motorcycle">
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label class="form-label">Product Name <span class="req">*</span></label>
+          <input type="text" id="new-pname" class="form-control">
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label class="form-label">Description <span class="req">*</span></label>
+          <textarea id="new-desc" class="form-control" rows="2" style="resize:vertical;"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Compatible Makes</label>
+          <input type="text" id="new-makes" class="form-control" placeholder="Toyota,Nissan">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Compatible Models</label>
+          <input type="text" id="new-models" class="form-control" placeholder="Corolla,Fielder">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Engines / codes</label>
+          <input type="text" id="new-engines" class="form-control" placeholder="4D56,1NZ-FE,Universal">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Compatible years</label>
+          <input type="text" id="new-years" class="form-control" placeholder="2010-2025 or Universal">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Retail Price (KES) <span class="req">*</span></label>
+          <input type="number" id="new-retail" class="form-control" step="0.01" min="0" placeholder="2800.00">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Wholesale Price (KES) <span class="req">*</span></label>
+          <input type="number" id="new-wholesale" class="form-control" step="0.01" min="0" placeholder="2400.00">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Initial Stock Qty</label>
+          <input type="number" id="new-stock" class="form-control" min="0" value="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Product Image</label>
+          <input type="file" accept="image/*" id="new-image-file" class="form-control" style="font-size:.82rem;" onchange="uploadProductImage('new-image-file','new-image','new-image-preview')">
+          <input type="text" id="new-image" class="form-control" placeholder="or paste URL" style="margin-top:.4rem; font-size:.8rem;" value="frontend/images/placeholder.svg">
+          <img id="new-image-preview" style="max-height:80px; border-radius:6px; margin-top:6px; display:none;" alt="Preview">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('add-product-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="createProduct()">Add Product</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="../frontend/js/icons.js"></script>
+<script src="js/admin.js"></script>
+<script>
+'use strict';
+let currentPage = 1;
+let editingId   = null;
+
+async function uploadProductImage(fileInputId, urlInputId, previewId) {
+  const fileInput = document.getElementById(fileInputId);
+  const file = fileInput.files[0];
+  if (!file) return;
+  const fd = new FormData();
+  fd.append('image', file);
+  const d = await apiFetch('admin_upload.php', 'POST', fd);
+  if (d?.success) {
+    document.getElementById(urlInputId).value = d.url;
+    const img = document.getElementById(previewId);
+    img.src = '/' + d.url;
+    img.style.display = 'block';
+    toast('Image uploaded');
+  } else {
+    toast(d?.message || 'Upload failed', 'error');
+  }
+}
+
+(async () => {
+  await adminGuard();
+  loadProductStats();
+  loadCategories();
+  loadProducts(1);
+  setupSearch();
+})();
+
+async function loadProductStats() {
+  const d = await apiFetch('admin_dashboard.php?action=stats');
+  if (!d?.success) return;
+  const p = d.stats.products;
+  document.getElementById('sp-total').textContent = p.total;
+  document.getElementById('sp-low').textContent   = p.low_stock;
+  document.getElementById('sp-out').textContent   = p.out_of_stock;
+}
+
+async function loadCategories() {
+  const d = await apiFetch('admin_products.php?action=categories');
+  if (!d?.success) return;
+  document.getElementById('sp-cats').textContent = d.categories.length;
+  const sel = document.getElementById('cat-filter');
+  d.categories.forEach(c => {
+    const o = document.createElement('option'); o.value = c; o.textContent = c; sel.appendChild(o);
+  });
+}
+
+async function loadProducts(page = 1) {
+  currentPage = page;
+  const search = document.getElementById('prod-search').value.trim();
+  const cat    = document.getElementById('cat-filter').value;
+  const active = document.getElementById('active-filter').value;
+  const stock  = document.getElementById('stock-filter').value;
+  const qs     = `admin_products.php?action=list&page=${page}&per_page=20&search=${encodeURIComponent(search)}&category=${encodeURIComponent(cat)}&active=${active}`;
+
+  const d = await apiFetch(qs);
+  if (!d?.success) { toast('Failed to load products', 'error'); return; }
+
+  let products = d.products;
+  if (stock === 'out') products = products.filter(p => parseInt(p.stock_qty) === 0);
+  else if (stock === 'low') products = products.filter(p => parseInt(p.stock_qty) > 0 && parseInt(p.stock_qty) <= 20);
+  else if (stock === 'ok')  products = products.filter(p => parseInt(p.stock_qty) > 20);
+
+  document.getElementById('product-count-label').textContent = `${d.total} products total`;
+
+  const tbody = document.getElementById('products-tbody');
+  if (!products.length) {
+    tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state"><div class="empty-icon">${siteIcon('tools')}</div><h3>No products found</h3></div></td></tr>`;
+  } else {
+    tbody.innerHTML = products.map(p => `
+      <tr style="${p.is_active=='0'?'opacity:.55;':''}">
+        <td class="td-muted" style="font-size:.72rem;">${p.product_id}</td>
+        <td style="font-size:.78rem;font-weight:600;color:var(--brand);">${escHtml(p.sku)}</td>
+        <td>
+          <div class="td-name">${escHtml(p.name)}</div>
+          <div class="td-muted">${escHtml(p.vehicle_types || 'Car')} · ${escHtml(p.compatible_makes || 'Universal')}</div>
+        </td>
+        <td><span class="badge badge-grey">${escHtml(p.category)}</span></td>
+        <td style="font-weight:600;">${fmtKES(p.price_retail)}</td>
+        <td style="color:var(--success);font-weight:600;">${fmtKES(p.price_wholesale)}</td>
+        <td>${stockBadge(parseInt(p.stock_qty))}</td>
+        <td>
+          <span class="badge ${p.is_active=='1'?'badge-success':'badge-danger'}">${p.is_active=='1'?'Active':'Inactive'}</span>
+          ${p.sku.startsWith('DS-') ? '<span class="badge badge-warning">Estimated</span>' : ''}
+        </td>
+        <td>
+          <div class="td-actions">
+            <button class="btn btn-ghost btn-sm btn-icon-only" title="Edit / Stock" aria-label="Edit or manage stock" onclick="openEditProductModal(${p.product_id})">${siteIcon('edit')}</button>
+            <button class="btn btn-warning btn-sm btn-icon-only" title="Quick stock +" aria-label="Add one to stock" onclick="quickStock(${p.product_id},1)">${siteIcon('plus')}</button>
+            <button class="btn btn-danger btn-sm btn-icon-only" title="Deactivate" aria-label="Deactivate product" onclick="deactivateProduct(${p.product_id})">${siteIcon('trash')}</button>
+          </div>
+        </td>
+      </tr>`).join('');
+  }
+
+  renderPagination('products-pagination', d.page, d.total_pages, 'loadProducts');
+}
+
+function setupSearch() {
+  let timer;
+  ['prod-search','cat-filter','stock-filter','active-filter'].forEach(id => {
+    document.getElementById(id)?.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => loadProducts(1), 320); });
+  });
+}
+
+/* ── Edit modal ──────────────────────────────────────────────── */
+async function openEditProductModal(id) {
+  editingId = id;
+  const d = await apiFetch(`admin_products.php?action=get&id=${id}`);
+  if (!d?.success) { toast('Could not load product', 'error'); return; }
+  const p = d.product;
+
+  document.getElementById('product-modal-title').innerHTML = `${siteIcon('edit')} ${escHtml(p.name)}`;
+  document.getElementById('prod-sku').value       = p.sku;
+  document.getElementById('prod-category').value  = p.category;
+  document.getElementById('prod-vehicle-types').value = p.vehicle_types || 'Car';
+  document.getElementById('prod-name').value      = p.name;
+  document.getElementById('prod-desc').value      = p.description;
+  document.getElementById('prod-makes').value     = p.compatible_makes;
+  document.getElementById('prod-models').value    = p.compatible_models;
+  document.getElementById('prod-engines').value   = p.compatible_engines || '';
+  document.getElementById('prod-years').value     = p.compatible_years || '';
+  document.getElementById('prod-retail').value    = p.price_retail;
+  document.getElementById('prod-wholesale').value = p.price_wholesale;
+  document.getElementById('prod-image').value     = p.image_url;
+  const prevImg = document.getElementById('prod-image-preview');
+  prevImg.src = p.image_url ? '/' + p.image_url : '';
+  prevImg.style.display = p.image_url ? 'block' : 'none';
+  document.getElementById('prod-status').value    = p.is_active;
+  document.getElementById('current-stock-display').textContent = p.stock_qty + ' units';
+  document.getElementById('stock-adj-qty').value  = 0;
+  document.getElementById('stock-adj-type').value = 'set';
+  document.getElementById('prod-modal-alert').className = 'alert';
+  openModal('product-modal');
+}
+
+async function saveProduct() {
+  if (!editingId) return;
+  const fd = new FormData();
+  fd.append('name',              document.getElementById('prod-name').value.trim());
+  fd.append('category',          document.getElementById('prod-category').value.trim());
+  fd.append('vehicle_types',     document.getElementById('prod-vehicle-types').value.trim());
+  fd.append('description',       document.getElementById('prod-desc').value.trim());
+  fd.append('compatible_makes',  document.getElementById('prod-makes').value.trim());
+  fd.append('compatible_models', document.getElementById('prod-models').value.trim());
+  fd.append('compatible_engines',document.getElementById('prod-engines').value.trim());
+  fd.append('compatible_years',  document.getElementById('prod-years').value.trim());
+  fd.append('price_retail',      document.getElementById('prod-retail').value);
+  fd.append('price_wholesale',   document.getElementById('prod-wholesale').value);
+  fd.append('image_url',         document.getElementById('prod-image').value.trim());
+  fd.append('is_active',         document.getElementById('prod-status').value);
+
+  const d = await apiFetch(`admin_products.php?action=update&id=${editingId}`, 'POST', fd);
+  if (d?.success) { toast('Product updated'); closeModal('product-modal'); loadProducts(currentPage); }
+  else { const el=document.getElementById('prod-modal-alert'); el.textContent=d?.message||'Failed'; el.className='alert alert-error show'; }
+}
+
+async function updateStock() {
+  const qty = parseInt(document.getElementById('stock-adj-qty').value);
+  const adj = document.getElementById('stock-adj-type').value;
+  const fd  = new FormData();
+  fd.append('id', editingId); fd.append('stock_qty', qty); fd.append('adjustment', adj);
+  const d = await apiFetch('admin_products.php?action=update_stock', 'POST', fd);
+  if (d?.success) {
+    document.getElementById('current-stock-display').textContent = d.stock_qty + ' units';
+    toast(d.message);
+    loadProducts(currentPage);
+  } else toast(d?.message || 'Failed', 'error');
+}
+
+async function quickStock(id, qty) {
+  const fd = new FormData();
+  fd.append('id', id); fd.append('stock_qty', qty); fd.append('adjustment', 'add');
+  const d = await apiFetch('admin_products.php?action=update_stock', 'POST', fd);
+  if (d?.success) { toast(d.message); loadProducts(currentPage); }
+}
+
+async function toggleProductActive() {
+  if (!editingId) return;
+  const fd = new FormData(); fd.append('id', editingId);
+  const cur = document.getElementById('prod-status').value;
+  fd.append('is_active', cur === '1' ? 0 : 1);
+  const d = await apiFetch(`admin_products.php?action=update&id=${editingId}`, 'POST', fd);
+  if (d?.success) { toast('Status toggled'); closeModal('product-modal'); loadProducts(currentPage); }
+}
+
+async function deactivateProduct(id) {
+  confirmAction('Deactivate this product? It will be hidden from the store.', async () => {
+    const fd = new FormData(); fd.append('id', id);
+    const d  = await apiFetch('admin_products.php?action=delete', 'POST', fd);
+    if (d?.success) { toast(d.message, 'info'); loadProducts(currentPage); }
+    else toast(d?.message || 'Failed', 'error');
+  });
+}
+
+/* ── Add product ─────────────────────────────────────────────── */
+function openAddProductModal() {
+  ['new-sku','new-cat','new-pname','new-desc','new-makes','new-models','new-engines','new-years'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('new-vehicle-types').value = 'Car';
+  document.getElementById('new-retail').value     = '';
+  document.getElementById('new-wholesale').value  = '';
+  document.getElementById('new-stock').value      = 0;
+  document.getElementById('new-image').value      = 'frontend/images/placeholder.svg';
+  document.getElementById('new-image-file').value = '';
+  const newPrev = document.getElementById('new-image-preview');
+  newPrev.src = ''; newPrev.style.display = 'none';
+  document.getElementById('add-prod-alert').className = 'alert';
+  openModal('add-product-modal');
+}
+
+async function createProduct() {
+  const fd = new FormData();
+  fd.append('sku',               document.getElementById('new-sku').value.trim());
+  fd.append('name',              document.getElementById('new-pname').value.trim());
+  fd.append('description',       document.getElementById('new-desc').value.trim());
+  fd.append('category',          document.getElementById('new-cat').value.trim());
+  fd.append('vehicle_types',     document.getElementById('new-vehicle-types').value.trim() || 'Car');
+  fd.append('compatible_makes',  document.getElementById('new-makes').value.trim());
+  fd.append('compatible_models', document.getElementById('new-models').value.trim());
+  fd.append('compatible_engines',document.getElementById('new-engines').value.trim());
+  fd.append('compatible_years',  document.getElementById('new-years').value.trim());
+  fd.append('price_retail',      document.getElementById('new-retail').value);
+  fd.append('price_wholesale',   document.getElementById('new-wholesale').value);
+  fd.append('stock_qty',         document.getElementById('new-stock').value);
+  fd.append('image_url',         document.getElementById('new-image').value.trim());
+
+  const d = await apiFetch('admin_products.php?action=create', 'POST', fd);
+  if (d?.success) { toast('Product added'); closeModal('add-product-modal'); loadProducts(1); }
+  else { const el=document.getElementById('add-prod-alert'); el.textContent=d?.message||'Failed'; el.className='alert alert-error show'; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Order Confirmed — Dakaste Autoparts</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><span data-icon="package"></span> Free delivery on orders over <strong>KES 10,000</strong></span>
+      <span><span data-icon="phone"></span> <a href="tel:+254748609729">+254 748609729</a> &nbsp;|&nbsp; <span data-icon="mail"></span> <a href="mailto:mutukustephen@proton.me">mutukustephen@proton.me</a></span>
+      <span><span data-icon="clock"></span> Mon–Sat 7am–7pm</span>
+    </div>
+  </div>
+
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="logo" aria-label="Dakaste Autoparts — Home">
+        <img src="images/dakaste-logo.svg" alt="Dakaste Autoparts" class="logo-img" width="183" height="44">
+      </a>
+      <div class="nav-search">
+        <form id="nav-search-form" role="search" action="../catalog.html">
+          <input type="text" id="nav-search-input" name="search" placeholder="Search parts, SKU, make, model…" aria-label="Search parts">
+          <button type="submit" aria-label="Search" data-icon="search"></button>
+        </form>
+      </div>
+      <div class="nav-actions">
+        <a href="orders.html" class="nav-action-btn"><span class="icon" data-icon="package"></span><span>My Orders</span></a>
+        <button id="customer-logout" class="btn btn-ghost btn-sm" style="display:none;">Sign out</button>
+        <a href="login.html" class="nav-action-btn" id="account-nav-btn">
+          <span class="icon" data-icon="user"></span><span>Account</span>
+        </a>
+        <a href="../cart.html" class="nav-action-btn">
+          <span class="icon" data-icon="cart"></span><span>Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+      </div>
+      <button class="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-links-row" id="nav-links-row">
+      <div class="container">
+        <span class="nav-category-label">Shop By</span>
+        <a href="../catalog.html">All Parts</a>
+        <a href="../catalog.html?category=Lubricants">Lubricants</a>
+        <a href="../catalog.html?category=Filters">Filters</a>
+        <a href="../catalog.html?category=Brakes">Brakes</a>
+        <a href="../catalog.html?category=Engine+Parts">Engine Parts</a>
+        <a href="../catalog.html?category=Electrical">Electrical</a>
+        <a href="../catalog.html?category=Suspension">Suspension</a>
+        <a href="../catalog.html?category=Body+Parts">Body Parts</a>
+        <a href="../catalog.html?category=Tyres+%26+Wheels">Tyres &amp; Wheels</a>
+        <a href="../catalog.html?category=Tools">Tools</a>
+        <a href="../catalog.html?category=Cooling">Cooling</a>
+        <a href="../catalog.html?category=Motorbike+Parts">Motorbike Parts</a>
+        <a href="../catalog.html?category=Bicycle+Parts">Bicycle Parts</a>
+        <a href="../catalog.html?category=Tractor+Parts">Tractor Parts</a>
+        <a href="../catalog.html?category=Home+Appliance+Parts">Home Appliances</a>
+      </div>
+    </div>
+  </nav>
+
+  <main style="padding: 2.5rem 1rem 4rem;">
+    <div style="max-width: 680px; margin: 0 auto;">
+
+      <div style="background: #16a34a; color: #fff; border-radius: 10px; padding: 1.5rem 2rem; text-align: center; margin-bottom: 1.5rem;">
+        <div style="font-size: 1rem; opacity: .85; margin-bottom: .4rem;">Order Reference</div>
+        <div id="conf-ref" style="font-size: 1.5rem; font-weight: 700; letter-spacing: .04em;"></div>
+        <p style="margin:.75rem 0 0;font-size:.85rem;">Order saved. Payment is pending manual verification by the store.</p>
+      </div>
+
+      <div id="conf-items" style="margin-bottom: 1.5rem;"></div>
+
+      <dl style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: grid; grid-template-columns: 1fr auto; row-gap: .5rem; column-gap: 1rem;">
+        <dt>Subtotal</dt>
+        <dd id="conf-subtotal" style="text-align:right; margin:0; font-weight:600;"></dd>
+        <dt>Delivery fee</dt>
+        <dd id="conf-delivery-fee" style="text-align:right; margin:0; font-weight:600;"></dd>
+        <dt id="conf-discount-row" hidden>Discount</dt>
+        <dd id="conf-discount" style="text-align:right; margin:0; font-weight:600; color:#16a34a;"></dd>
+        <dt style="font-size:1.1rem; font-weight:700; border-top:1px solid #e5e7eb; padding-top:.5rem;">Total</dt>
+        <dd id="conf-total" style="text-align:right; margin:0; font-size:1.1rem; font-weight:700; border-top:1px solid #e5e7eb; padding-top:.5rem;"></dd>
+      </dl>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+        <div id="conf-delivery" style="background: #f3f4f6; border-radius: 8px; padding: 1rem 1.25rem;"></div>
+        <div id="conf-payment" style="background: #f3f4f6; border-radius: 8px; padding: 1rem 1.25rem;"></div>
+      </div>
+
+      <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 2rem;">
+        <h2 style="font-size: 1rem; font-weight: 700; margin: 0 0 1rem;">What Happens Next</h2>
+        <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .75rem;">
+          <li style="display:flex; align-items:center; gap:.75rem;">
+            <span data-icon="check-circle" style="flex-shrink:0;"></span>
+            <span>Order saved to your account</span>
+          </li>
+          <li style="display:flex; align-items:center; gap:.75rem;">
+            <span data-icon="package" style="flex-shrink:0;"></span>
+            <span>The store confirms order details and payment status</span>
+          </li>
+          <li style="display:flex; align-items:center; gap:.75rem;">
+            <span data-icon="truck" style="flex-shrink:0;"></span>
+            <span>Seller updates dispatch status and tracking</span>
+          </li>
+          <li style="display:flex; align-items:center; gap:.75rem;">
+            <span data-icon="package" style="flex-shrink:0;"></span>
+            <span>Follow progress from My Orders</span>
+          </li>
+        </ol>
+      </div>
+
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="orders.html" class="btn btn-primary btn-lg">Track Your Order</a>
+        <a href="../catalog.html" class="btn btn-ghost btn-lg">Continue Shopping</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo" aria-label="Dakaste Autoparts — Home">
+            <img src="images/dakaste-logo-white.svg" alt="Dakaste Autoparts" class="logo-img" width="175" height="42">
+          </a>
+          <p class="footer-desc">Browse vehicle and machinery parts from the Dakaste Autoparts catalog. Check item details before ordering.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../cart.html">My Cart</a></li>
+            <li><a href="register.html">Create Account</a></li>
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="orders.html">Track Orders</a></li>
+            <li><a href="../image-credits.html">Product image credits</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item"><span class="fci-icon" data-icon="phone"></span><span>Call: <a href="tel:+254748609729">+254 748609729</a><br>WhatsApp: <a href="https://wa.me/254748609729">+254 748609729</a></span></div>
+          <div class="footer-contact-item"><span class="fci-icon" data-icon="mail"></span><span><a href="mailto:mutukustephen@proton.me">mutukustephen@proton.me</a></span></div>
+          <div class="footer-contact-item"><span class="fci-icon" data-icon="map-pin"></span><span>Mombasa Road, Nairobi</span></div>
+        </div>
+        <div class="footer-col">
+          <h4>Payment</h4>
+          <div class="footer-payments" style="justify-content:flex-start; flex-direction:column; gap:.4rem; align-items:flex-start;">
+            <span class="payment-chip"><span data-icon="smartphone"></span> M-Pesa</span>
+            <span class="payment-chip"><span data-icon="banknote"></span> Cash on delivery</span>
+            <span class="payment-chip"><span data-icon="bank"></span> Bank Transfer</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Dakaste Autoparts Ltd.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/order-confirmation.js"></script>
+</body>
+</html>

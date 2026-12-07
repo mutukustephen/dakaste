@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parts Catalog — Dakaste Autoparts</title>
+  <meta name="description" content="Browse spare parts for cars, tractors, motorcycles, trucks, engines and more.">
+  <link rel="stylesheet" href="frontend/css/style.css">
+  <link rel="icon" href="frontend/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <!-- ═══ TOPBAR ═══════════════════════════════════════════════ -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><span data-icon="package"></span> Free delivery on orders over <strong>KES 10,000</strong></span>
+      <span><span data-icon="phone"></span> <a href="tel:+254748609729">+254 748609729</a> &nbsp;|&nbsp; <span data-icon="mail"></span> <a href="mailto:mutukustephen@proton.me">mutukustephen@proton.me</a></span>
+      <span><span data-icon="clock"></span> Mon–Sat 7am–7pm</span>
+    </div>
+  </div>
+
+  <!-- ═══ NAVBAR ════════════════════════════════════════════════ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo" aria-label="Dakaste Autoparts — Home">
+        <img src="frontend/images/dakaste-logo.svg" alt="Dakaste Autoparts" class="logo-img" width="183" height="44">
+      </a>
+      <div class="nav-search">
+        <form id="nav-search-form" role="search">
+          <input type="text" id="nav-search-input" placeholder="Search parts, SKU, make, model…" aria-label="Search parts">
+          <button type="submit" aria-label="Search" data-icon="search"></button>
+        </form>
+      </div>
+      <div class="nav-actions">
+        <a href="frontend/orders.html" class="nav-action-btn"><span class="icon" data-icon="package"></span><span>My Orders</span></a>
+        <a href="frontend/login.html" class="nav-action-btn" id="account-nav-btn">
+          <span class="icon" data-icon="user"></span><span>Account</span>
+        </a>
+        <a href="frontend/wishlist.html" class="nav-action-btn" id="wishlist-nav-btn">
+          <span class="icon" data-icon="heart"></span><span>Wishlist</span>
+          <span class="cart-badge" id="wishlist-count" style="display:none;">0</span>
+        </a>
+        <a href="cart.html" class="nav-action-btn">
+          <span class="icon" data-icon="cart"></span><span>Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+      </div>
+      <button class="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-links-row" id="nav-links-row">
+      <div class="container">
+        <span class="nav-category-label">Shop By</span>
+        <a href="catalog.html">All Parts</a>
+        <a href="catalog.html?category=Lubricants">Lubricants</a>
+        <a href="catalog.html?category=Filters">Filters</a>
+        <a href="catalog.html?category=Brakes">Brakes</a>
+        <a href="catalog.html?category=Engine+Parts">Engine Parts</a>
+        <a href="catalog.html?category=Electrical">Electrical</a>
+        <a href="catalog.html?category=Suspension">Suspension</a>
+        <a href="catalog.html?category=Body+Parts">Body Parts</a>
+        <a href="catalog.html?category=Tyres+%26+Wheels">Tyres &amp; Wheels</a>
+        <a href="catalog.html?category=Tools">Tools</a>
+        <a href="catalog.html?category=Cooling">Cooling</a>
+        <a href="catalog.html?category=Motorbike+Parts">Motorbike Parts</a>
+        <a href="catalog.html?category=Bicycle+Parts">Bicycle Parts</a>
+        <a href="catalog.html?category=Tractor+Parts">Tractor Parts</a>
+        <a href="catalog.html?category=Home+Appliance+Parts">Home Appliances</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══ PAGE HEADER ══════════════════════════════════════════ -->
+  <div class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep">›</span>
+        <span>Parts Catalog</span>
+      </nav>
+      <h1>Parts Catalog</h1>
+      <p>Browse parts for vehicles, motorcycles, bicycles, tractors, appliances, and equipment.</p>
+    </div>
+  </div>
+
+  <!-- ═══ CATALOG BODY ══════════════════════════════════════════ -->
+  <div class="container catalog-layout">
+
+    <!-- ── Sidebar ─────────────────────────────────────────── -->
+    <aside class="catalog-sidebar" id="catalog-sidebar" aria-label="Filters">
+
+      <!-- Mobile close -->
+      <div style="display:none; justify-content:space-between; align-items:center; margin-bottom:1rem;" id="sidebar-mobile-header">
+        <strong>Filters</strong>
+        <button class="btn-icon" id="close-sidebar" aria-label="Close filters" data-icon="x-circle"></button>
+      </div>
+
+      <!-- Search -->
+      <div class="sidebar-card">
+        <h3>Search</h3>
+        <div style="display:flex; gap:.5rem;">
+          <input type="text" id="sidebar-search" class="form-control" placeholder="Part name, SKU…" style="font-size:.85rem; padding:.55rem .8rem;">
+          <button id="sidebar-search-btn" class="btn btn-primary btn-sm" aria-label="Search" data-icon="search"></button>
+        </div>
+      </div>
+
+      <!-- Vehicle Make -->
+      <div class="sidebar-card">
+        <h3>Machine Type</h3>
+        <select id="vehicle-type-filter" class="form-control">
+          <option value="">All machine types</option>
+        </select>
+      </div>
+      <div class="sidebar-card">
+        <h3>Make</h3>
+        <ul class="sidebar-check-list" id="make-filter-list">
+          <li><label><input type="radio" name="make" value=""> All Makes</label></li>
+        </ul>
+      </div>
+      <div class="sidebar-card">
+        <h3>Model / Engine</h3>
+        <input type="text" id="model-filter" class="form-control" placeholder="Model (e.g. Boxer)" style="margin-bottom:.5rem;">
+        <input type="text" id="engine-filter" class="form-control" placeholder="Engine code (e.g. 4D56)">
+        <input type="number" id="year-filter" class="form-control" placeholder="Year (e.g. 2018)" min="1900" max="2100" style="margin-top:.5rem;">
+      </div>
+
+      <!-- Category -->
+      <div class="sidebar-card">
+        <h3>Category</h3>
+        <ul class="sidebar-check-list" id="category-filter-list">
+          <li><label><input type="radio" name="category" value=""> All Categories</label></li>
+        </ul>
+      </div>
+
+      <!-- Price Range -->
+      <div class="sidebar-card">
+        <h3>Price Range (KES)</h3>
+        <ul class="sidebar-check-list">
+          <li><label><input type="radio" name="price" value=""> Any Price</label></li>
+          <li><label><input type="radio" name="price" value="0-2000"> Under 2,000</label></li>
+          <li><label><input type="radio" name="price" value="2000-5000"> 2,000 – 5,000</label></li>
+          <li><label><input type="radio" name="price" value="5000-10000"> 5,000 – 10,000</label></li>
+          <li><label><input type="radio" name="price" value="10000-999999"> Above 10,000</label></li>
+        </ul>
+      </div>
+
+      <!-- Stock -->
+      <div class="sidebar-card">
+        <h3>Availability</h3>
+        <ul class="sidebar-check-list">
+          <li><label><input type="checkbox" id="in-stock-only"> In Stock Only</label></li>
+        </ul>
+      </div>
+
+      <button id="clear-filters" class="btn btn-ghost btn-block btn-sm"><span data-icon="x-circle"></span> Clear All Filters</button>
+    </aside>
+
+    <!-- ── Main content ────────────────────────────────────── -->
+    <main>
+      <!-- Toolbar -->
+      <div class="catalog-toolbar">
+        <div class="toolbar-left">
+          <button id="toggle-sidebar-btn" class="btn btn-ghost btn-sm" style="display:none;">
+            <span data-icon="settings"></span> Filters
+          </button>
+          <span class="result-count" id="product-count" aria-live="polite">Loading…</span>
+          <!-- Active filter pills rendered here by JS -->
+          <div id="active-filters" style="display:flex;gap:.4rem;flex-wrap:wrap;"></div>
+        </div>
+        <div class="toolbar-right">
+          <label for="sort-select" class="sr-only">Sort by</label>
+          <select class="sort-select" id="sort-select" aria-label="Sort products">
+            <option value="name_asc">Name A–Z</option>
+            <option value="name_desc">Name Z–A</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="stock_desc">Most Stock</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product grid -->
+      <div id="product-grid" class="product-grid" aria-label="Product listings">
+        <div class="spinner"></div>
+      </div>
+
+      <!-- Pagination placeholder -->
+      <div id="pagination" style="display:flex;justify-content:center;gap:.5rem;margin-top:2rem;"></div>
+    </main>
+
+  </div>
+
+  <!-- ═══ FOOTER ════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="Dakaste Autoparts — Home">
+            <img src="frontend/images/dakaste-logo-white.svg" alt="Dakaste Autoparts" class="logo-img" width="175" height="42">
+          </a>
+          <p class="footer-desc">Browse vehicle and machinery parts from the Dakaste Autoparts catalog. Check item details before ordering.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cart.html">My Cart</a></li>
+            <li><a href="frontend/register.html">Create Account</a></li>
+            <li><a href="frontend/login.html">Sign In</a></li>
+            <li><a href="frontend/track-order.html">Track My Order</a></li>
+            <li><a href="frontend/returns-policy.html">Returns Policy</a></li>
+            <li><a href="image-credits.html">Product image credits</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item"><span class="fci-icon" data-icon="phone"></span><span>Call: <a href="tel:+254748609729">+254 748609729</a><br>WhatsApp: <a href="https://wa.me/254748609729">+254 748609729</a></span></div>
+          <div class="footer-contact-item"><span class="fci-icon" data-icon="mail"></span><span><a href="mailto:mutukustephen@proton.me">mutukustephen@proton.me</a></span></div>
+          <div class="footer-contact-item"><span class="fci-icon" data-icon="map-pin"></span><span>Mombasa Road, Nairobi</span></div>
+        </div>
+        <div class="footer-col">
+          <h4>Payment</h4>
+          <div class="footer-payments" style="justify-content:flex-start; flex-direction:column; gap:.4rem; align-items:flex-start;">
+            <span class="payment-chip"><span data-icon="smartphone"></span> M-Pesa</span>
+            <span class="payment-chip"><span data-icon="banknote"></span> Cash on delivery</span>
+            <span class="payment-chip"><span data-icon="bank"></span> Bank Transfer</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Dakaste Autoparts Ltd.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="frontend/js/icons.js"></script>
+  <script src="frontend/js/main.js"></script>
+  <script src="frontend/js/catalog.js"></script>
+</body>
+</html>
