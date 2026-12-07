@@ -6,6 +6,16 @@ Team
 
 This project is a collaboration of six members.
 
+Screenshots
+
+| Storefront | Product catalog |
+| --- | --- |
+| ![Storefront homepage](docs/screenshots/home.png) | ![Product catalog](docs/screenshots/catalog.png) |
+
+| Checkout | Admin sign-in |
+| --- | --- |
+| ![Cart and checkout](docs/screenshots/checkout.png) | ![Admin sign-in](docs/screenshots/admin-login.png) |
+
 Requirements
 
 - PHP 8.0 or newer with PDO MySQL (`pdo_mysql`)
@@ -57,4 +67,3 @@ node tests/checkout-delivery.test.js
 node tests/order-confirmation.test.js
 php tests/product-flags.test.php
 ```
- dakaste
