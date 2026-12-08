@@ -30,29 +30,34 @@ function kes(string $v): string { return 'KES ' . number_format((float)$v, 2); }
 <meta charset="UTF-8">
 <title>Invoice <?= h($order['order_ref']) ?> — <?= $storeName ?></title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Arial,sans-serif;font-size:13px;color:
-  .inv-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;border-bottom:2px solid 
-  .inv-brand{font-size:22px;font-weight:800;color:
-  .inv-brand small{display:block;font-size:12px;font-weight:400;color:
-  .inv-ref{text-align:right}
-  .inv-ref h2{font-size:16px;font-weight:700}
-  .inv-ref p{font-size:12px;color:
-  .section{margin-bottom:20px}
-  .section-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
-  table{width:100%;border-collapse:collapse;margin-bottom:16px}
-  th{background:
-  td{padding:8px;border-bottom:1px solid 
-  .text-right{text-align:right}
-  .totals{max-width:280px;margin-left:auto}
-  .totals table td{padding:5px 8px}
-  .totals .grand{font-size:14px;font-weight:800;color:
-  .status-badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;text-transform:uppercase;background:
-  .footer{margin-top:30px;padding-top:12px;border-top:1px solid 
-  @media print{
-    body{padding:10px}
-    .no-print{display:none!important}
+  * { box-sizing: border-box; }
+  body { max-width: 900px; margin: 0 auto; padding: 32px; font: 13px Arial, sans-serif; color: #1f2937; }
+  .inv-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid #1d3557; }
+  .inv-brand { font-size: 22px; font-weight: 800; color: #1d3557; }
+  .inv-brand small { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; color: #64748b; }
+  .inv-ref { text-align: right; }
+  .inv-ref h2 { font-size: 16px; font-weight: 700; }
+  .inv-ref p { margin-top: 4px; font-size: 12px; color: #64748b; }
+  .section { margin-bottom: 20px; }
+  .section-title { margin-bottom: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #64748b; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  th { padding: 9px 8px; background: #1d3557; color: #fff; text-align: left; }
+  td { padding: 8px; border-bottom: 1px solid #e2e8f0; }
+  .text-right { text-align: right; }
+  .totals { max-width: 280px; margin-left: auto; }
+  .totals table td { padding: 5px 8px; }
+  .totals .grand { font-size: 14px; font-weight: 800; color: #1d3557; }
+  .status-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; background: #e2e8f0; color: #1d3557; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .footer { margin-top: 30px; padding-top: 12px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 12px; line-height: 1.6; }
+  @media (max-width: 640px) {
+    body { padding: 20px; }
+    .inv-header { gap: 16px; }
+    .grid2 { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { max-width: none; padding: 10px; }
+    .no-print { display: none !important; }
   }
 </style>
 </head>

@@ -2019,6 +2019,10 @@ textarea {
   font-weight: 600;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .alert {
   padding: .8rem 1rem;
   border-radius: var(--radius);

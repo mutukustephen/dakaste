@@ -16,15 +16,19 @@ Screenshots
 | --- | --- |
 | ![Cart and checkout](docs/screenshots/checkout.png) | ![Admin sign-in](docs/screenshots/admin-login.png) |
 
-Workflow screenshots use demo details. No real order or payment was submitted.
+Workflow screenshots use a temporary demo order. No payment was processed, and the test records were removed after capture.
 
-| Cart contents | Payment method |
+| Cart contents | Payment |
 | --- | --- |
-| ![Items in the cart](docs/screenshots/cart-items.png) | ![Checkout payment method](docs/screenshots/payment-method.png) |
+| ![Items in the cart](docs/screenshots/cart-items.png) | ![Checkout payment method](docs/screenshots/payment.png) |
 
-| Order receipt | Order tracking |
+| Order review | Order placed |
 | --- | --- |
-| ![Order confirmation receipt](docs/screenshots/order-receipt.png) | ![Order tracking timeline](docs/screenshots/order-tracking.png) |
+| ![Order review](docs/screenshots/order-review.png) | ![Order confirmation](docs/screenshots/order-confirmation.png) |
+
+| Order tracking | Receipt |
+| --- | --- |
+| ![Order tracking timeline](docs/screenshots/order-tracking.png) | ![Order receipt](docs/screenshots/receipt.png) |
 
 Requirements
 
