@@ -76,7 +76,7 @@ function productNeedsConfirmation(product) {
     || /\bplaceholder(?:\s+\w+){0,3}\s+stock\b|\bstock(?:\s+\w+){0,3}\s+placeholder\b|\bstock\s+quantities?\s+(?:are\s+)?placeholders?\b|\bplaceholder\s+quantities?\b|\b(?:estimated?|indicative)\s+stock\b/i.test(description));
 }
 const Cart = (() => {
-  const KEY             = 'speedparts_cart_v2';
+  const KEY             = 'dakaste_cart_v2';
   let DELIVERY_FEE      = 500;
   let FREE_DELIVERY     = 10000;
   function load()        { return JSON.parse(localStorage.getItem(KEY) || '[]'); }
@@ -150,7 +150,7 @@ const Cart = (() => {
   };
 })();
 const Wishlist = (() => {
-  const KEY = 'speedparts_wishlist_v1';
+  const KEY = 'dakaste_wishlist_v1';
   function load()      { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } }
   function save(items) { localStorage.setItem(KEY, JSON.stringify(items)); updateBadge(); }
   function addItem(product)   { const items = load(); if (!items.find(i => i.product_id === product.product_id)) { items.push({...product}); save(items); } }

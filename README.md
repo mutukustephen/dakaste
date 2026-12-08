@@ -38,7 +38,7 @@ Requirements
 
 Local setup
 
-1. Configure database access using `SPEEDPARTS_DB_HOST`, `SPEEDPARTS_DB_NAME`, `SPEEDPARTS_DB_USER`, and `SPEEDPARTS_DB_PASS`, or create `~/.config/speedparts/database.php` that returns an array with `host`, `name`, `user`, and `pass`. Keep credentials out of source control.
+1. Configure database access using `DAKASTE_DB_HOST`, `DAKASTE_DB_NAME`, `DAKASTE_DB_USER`, and `DAKASTE_DB_PASS`, or create `~/.config/dakaste/database.php` that returns an array with `host`, `name`, `user`, and `pass`. Keep credentials out of source control.
 2. Create the database and base tables by importing `database/schema.sql`. Use a MySQL account with permission to create the database and tables:
 
    ```sh

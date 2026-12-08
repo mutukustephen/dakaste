@@ -1,11 +1,11 @@
 -- Dakaste Autoparts - shared customer and owner portal database
 -- Import this file into MySQL/MariaDB before using either portal.
 
-CREATE DATABASE IF NOT EXISTS speedparts_db
+CREATE DATABASE IF NOT EXISTS dakaste_db
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
-USE speedparts_db;
+USE dakaste_db;
 
 CREATE TABLE IF NOT EXISTS users (
     user_id       INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

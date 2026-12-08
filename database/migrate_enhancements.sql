@@ -1,5 +1,5 @@
 -- Dakaste Autoparts — Admin Panel Enhancements Migration
-USE speedparts_db;
+USE dakaste_db;
 
 SET @add_trade_approval_column = IF(
   EXISTS(

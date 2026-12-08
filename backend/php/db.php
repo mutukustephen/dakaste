@@ -1,10 +1,10 @@
 <?php
 
 $localDbConfig = [];
-$localDbConfigPath = getenv('SPEEDPARTS_DB_CONFIG') ?: '';
+$localDbConfigPath = getenv('DAKASTE_DB_CONFIG') ?: '';
 if ($localDbConfigPath === '') {
     $home = getenv('HOME') ?: '';
-    $localDbConfigPath = $home !== '' ? $home . '/.config/speedparts/database.php' : '';
+    $localDbConfigPath = $home !== '' ? $home . '/.config/dakaste/database.php' : '';
 }
 if ($localDbConfigPath !== '' && is_file($localDbConfigPath)) {
     $loadedDbConfig = require $localDbConfigPath;
@@ -14,10 +14,10 @@ if ($localDbConfigPath !== '' && is_file($localDbConfigPath)) {
     $localDbConfig = $loadedDbConfig;
 }
 
-define('DB_HOST', getenv('SPEEDPARTS_DB_HOST') ?: ($localDbConfig['host'] ?? 'localhost'));
-define('DB_NAME', getenv('SPEEDPARTS_DB_NAME') ?: ($localDbConfig['name'] ?? 'speedparts_db'));
-define('DB_USER', getenv('SPEEDPARTS_DB_USER') ?: ($localDbConfig['user'] ?? 'speedparts_user'));
-define('DB_PASS', getenv('SPEEDPARTS_DB_PASS') ?: ($localDbConfig['pass'] ?? ''));
+define('DB_HOST', getenv('DAKASTE_DB_HOST') ?: ($localDbConfig['host'] ?? 'localhost'));
+define('DB_NAME', getenv('DAKASTE_DB_NAME') ?: ($localDbConfig['name'] ?? 'dakaste_db'));
+define('DB_USER', getenv('DAKASTE_DB_USER') ?: ($localDbConfig['user'] ?? 'dakaste_user'));
+define('DB_PASS', getenv('DAKASTE_DB_PASS') ?: ($localDbConfig['pass'] ?? ''));
 define('DB_CHARSET', 'utf8mb4');
 
 function startPortalSession(string $name): void {
@@ -40,11 +40,11 @@ function startPortalSession(string $name): void {
 }
 
 function startCustomerSession(): void {
-    startPortalSession('speedparts_customer');
+    startPortalSession('dakaste_customer');
 }
 
 function startOwnerSession(): void {
-    startPortalSession('speedparts_owner');
+    startPortalSession('dakaste_owner');
 }
 
 function getDB(): PDO {

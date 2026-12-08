@@ -1,7 +1,7 @@
 -- One-time migration for databases created from the original prototype schema.
--- Back up speedparts_db before running this file.
+-- Back up dakaste_db before running this file.
 
-USE speedparts_db;
+USE dakaste_db;
 
 ALTER TABLE users
   ADD COLUMN IF NOT EXISTS role ENUM('customer', 'admin', 'superadmin') NOT NULL DEFAULT 'customer' AFTER account_type,
