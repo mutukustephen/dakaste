@@ -16,6 +16,16 @@ Screenshots
 | --- | --- |
 | ![Cart and checkout](docs/screenshots/checkout.png) | ![Admin sign-in](docs/screenshots/admin-login.png) |
 
+Workflow screenshots use demo details. No real order or payment was submitted.
+
+| Cart contents | Payment method |
+| --- | --- |
+| ![Items in the cart](docs/screenshots/cart-items.png) | ![Checkout payment method](docs/screenshots/payment-method.png) |
+
+| Order receipt | Order tracking |
+| --- | --- |
+| ![Order confirmation receipt](docs/screenshots/order-receipt.png) | ![Order tracking timeline](docs/screenshots/order-tracking.png) |
+
 Requirements
 
 - PHP 8.0 or newer with PDO MySQL (`pdo_mysql`)
